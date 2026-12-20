@@ -38,16 +38,16 @@
 <script>
 function openScreen(id,btn){document.querySelectorAll('.screen').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.bottomnav button').forEach(x=>x.classList.toggle('active',x.dataset.screen===id));window.scrollTo({top:0,behavior:'smooth'})}
 const quizQuestions=[
-{question:'Choose the correct sentence:',answers:['She are a student.','She is a student.','She am a student.'],correct:1,explanation:'له She سره is کاروو: She is a student.'},
-{question:'What is the past form of “go”?',answers:['goed','went','going'],correct:1,explanation:'د go تېر وخت went دی.'},
-{question:'Choose the correct word: “I ___ English every day.”',answers:['study','studies','studying'],correct:0,explanation:'له I سره د اوسني ساده وخت فعل study کاروو.'}
+{question:'Choose the correct sentence:',answers:['She are a student.','She is a student.','She am a student.'],correct:1,explanation:'له She سره is کاروو: She is a student.',explanationEn:'We use “is” with “she”: She is a student.'},
+{question:'What is the past form of “go”?',answers:['goed','went','going'],correct:1,explanation:'د go تېر وخت went دی.',explanationEn:'The past form of “go” is “went”.'},
+{question:'Choose the correct word: “I ___ English every day.”',answers:['study','studies','studying'],correct:0,explanation:'له I سره د اوسني ساده وخت فعل study کاروو.',explanationEn:'With “I”, use the base verb “study” in the present simple.'}
 ];
 let questionIndex=0,quizScore=0,questionAnswered=false,quizFinished=false;
 function renderQuestion(){
  const item=quizQuestions[questionIndex];
  document.getElementById('q').textContent=item.question;
- document.getElementById('quiz-step').textContent='پوښتنه '+(questionIndex+1)+' له '+quizQuestions.length;
- document.getElementById('quiz-score').textContent='نمرې: '+quizScore;
+ document.getElementById('quiz-step').textContent=fikrLanguage==='en'?'Question '+(questionIndex+1)+' of '+quizQuestions.length:'پوښتنه '+(questionIndex+1)+' له '+quizQuestions.length;
+ document.getElementById('quiz-score').textContent=(fikrLanguage==='en'?'Score: ':'نمرې: ')+quizScore;
  document.getElementById('quiz-progress').style.width=((questionIndex+1)/quizQuestions.length*100)+'%';
  document.getElementById('result').textContent='';
  document.getElementById('next').classList.add('hidden');
@@ -72,10 +72,10 @@ function answer(selectedIndex){
   if(index===selectedIndex&&index!==item.correct)button.style.borderColor='#d65b5b';
  });
  document.getElementById('quiz-score').textContent='نمرې: '+quizScore;
- document.getElementById('result').textContent=(selectedIndex===item.correct?'آفرین! سم ځواب دی. ':'سم ځواب نه دی. ')+item.explanation;
+ document.getElementById('result').textContent=(fikrLanguage==='en'?(selectedIndex===item.correct?'Correct! ':'Not quite. ')+(item.explanationEn||item.explanation):(selectedIndex===item.correct?'آفرین! سم ځواب دی. ':'سم ځواب نه دی. ')+item.explanation);
  const next=document.getElementById('next');
  if(questionIndex<quizQuestions.length-1){next.textContent='بله پوښتنه';next.classList.remove('hidden');}
- else{quizFinished=true;next.classList.add('hidden');document.getElementById('result').textContent+=' ازموینه بشپړه شوه. وروستۍ پایله: له '+quizQuestions.length+' څخه '+quizScore+' سم ځوابونه. د بیا پیل لپاره لاندې تڼۍ کېکاږه.';document.getElementById('again').classList.remove('hidden');}
+ else{quizFinished=true;next.classList.add('hidden');document.getElementById('result').textContent+=fikrLanguage==='en'?' Quiz complete. Final score: '+quizScore+' out of '+quizQuestions.length+'. Press Try again to restart.':' ازموینه بشپړه شوه. وروستۍ پایله: له '+quizQuestions.length+' څخه '+quizScore+' سم ځوابونه. د بیا پیل لپاره لاندې تڼۍ کېکاږه.';document.getElementById('again').classList.remove('hidden');}
 }
 function nextQuestion(){if(!questionAnswered||quizFinished||questionIndex>=quizQuestions.length-1)return;questionIndex++;renderQuestion();}
 function resetQuiz(){if(!quizFinished)return;quizFinished=false;questionIndex=0;quizScore=0;renderQuestion();}
