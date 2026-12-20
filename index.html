@@ -263,6 +263,10 @@ const backdrop=$("authBackdrop"), form=$("authForm");
 function english(){return document.documentElement.lang==="en";}
 function labels(){
  const en=english();
+ const profileName=document.querySelector("header.top .profile b");
+ const profileInfo=document.querySelector("header.top .profile small");
+ if(currentUser){if(profileName)profileName.textContent=currentUser.displayName||currentUser.email?.split("@")[0]||"";if(profileInfo)profileInfo.textContent=en?"Signed-in student":"ننوتلی زده‌کوونکی";$("accountBtn").textContent=en?"My account":"زما حساب";}
+ else{if(profileName)profileName.textContent=en?"Guest student":"مېلمه زده‌کوونکی";if(profileInfo)profileInfo.textContent=en?"Not signed in":"حساب ته نه دی ننوتلی";$("accountBtn").textContent=en?"Sign in / Register":"حساب / ننوتل";}
  $("authTitle").textContent=en?"Student account":"د زده‌کوونکي حساب";
  $("authIntro").textContent=currentUser?(en?"You are signed in.":"ته خپل حساب ته ننوتلی یې."):mode==="register"?(en?"Create your account to start learning.":"د زده‌کړې د پیل لپاره خپل حساب جوړ کړه."):(en?"Sign in to your account.":"خپل حساب ته ننوځه.");
  $("nameLabel").textContent=en?"Name":"نوم";
@@ -302,7 +306,7 @@ form.addEventListener("submit",async e=>{
    const name=$("authName").value.trim();
    if(!name)throw new Error(english()?"Please enter your name.":"مهرباني وکړه خپل نوم ولیکه.");
    const result=await createUserWithEmailAndPassword(auth,email,password);
-   await updateProfile(result.user,{displayName:name});
+   await updateProfile(result.user,{displayName:name}); currentUser=result.user; labels();
   }else await signInWithEmailAndPassword(auth,email,password);
   $("authPassword").value="";
  }catch(error){$("authError").textContent=error.message?.startsWith("Please")||error.message?.startsWith("مهرباني")?error.message:errorText(error);}
