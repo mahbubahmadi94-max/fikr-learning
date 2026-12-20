@@ -34,6 +34,14 @@ test('language button switches interface direction and persists choice', async (
   await expect(page.locator('.stats > .stat:nth-child(3) strong')).toHaveText('۵ ورځې');
   await expect(page.locator('.actions .iconbtn')).toHaveAttribute('aria-label','خبرتیاوې');
   await expect(page).toHaveTitle('فکر | د زده‌کوونکي ډشبورډ');
+  await expect(page.locator('.brand small')).toHaveText('زده‌کړه · تمرین · وده');
+  await expect(page.locator('.lesson h3')).toHaveText('ورځنۍ خبرې اترې');
+  await expect(page.locator('#home .subject b').nth(5)).toHaveText('حروف اضافه (Prepositions)');
+  await expect(page.locator('#home .subject b').nth(6)).toHaveText('تېر زمان (Past tense)');
+  await page.locator('.bottomnav [data-open-screen="progress"]').click();
+  await expect(page.locator('#progress p:last-child')).toContainText('حروف اضافه (Prepositions)');
+  await expect(page.locator('#progress p:last-child')).toContainText('تېر زمان (Past tense)');
+  await page.locator('.bottomnav [data-open-screen="home"]').click();
   await expect(page.locator('header.top .profile b')).toHaveText('احمدالله');
   await expect(page.locator('.stats > .stat:nth-child(3) strong')).toHaveText('۵ ورځې');
 });
