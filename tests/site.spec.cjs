@@ -275,6 +275,7 @@ test('main interface starts without uncaught JavaScript errors and gates lessons
   const pageErrors = [];
   page.on('pageerror', error => pageErrors.push(error.message));
   await page.goto('/');
+  await page.locator('#lang').click();
   await expect(page.locator('#alphabetCourse')).toBeHidden();
   await expect(page.locator('#courseGate')).toBeVisible();
   await expect(page.locator('#courseGate')).toContainText('Complete the English placement assessment first');
