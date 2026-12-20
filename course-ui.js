@@ -64,13 +64,16 @@ async function completeCurrent(){
   await window.fikrSaveCourseProgress("beginner1",completed);
   student.courseProgress=student.courseProgress||{};
   student.courseProgress.beginner1={completed};
-  status.textContent=copy("پرمختګ دې خوندي شو؛ راتلونکی درس خلاص شو.","Progress saved. The next lesson is unlocked.");
  }catch(error){
   completed=completed.filter(id=>id!==lesson.id);
   console.error("Beginner 1 progress save failed",error);
-  status.textContent=copy("پرمختګ آنلاین ثبت نه شو. انټرنېټ او خپل حساب وګوره؛ بیا هڅه وکړه.","Progress could not be saved. Check your connection and sign-in, then try again.");
+  render();
+  const message=$("courseFeedback");if(message)message.textContent=copy("پرمختګ آنلاین ثبت نه شو. انټرنېټ او خپل حساب وګوره؛ بیا هڅه وکړه.","Progress could not be saved. Check your connection and sign-in, then try again.");
+  window.fikrRenderProgress?.();
+  return;
  }
  render();
+ const message=$("courseFeedback");if(message)message.textContent=copy("پرمختګ دې خوندي شو؛ راتلونکی درس خلاص شو.","Progress saved. The next lesson is unlocked.");
  window.fikrRenderProgress?.();
 }
 function init(profile){
