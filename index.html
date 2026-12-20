@@ -33,7 +33,7 @@ body.auth-pending .auth-backdrop{background:var(--bg);z-index:100}
 <section class="screen active" id="home"><div class="plan-cta"><div><h2 id="planCtaTitle">زما شخصي زده‌کړیز پلان</h2><p id="planCtaText">د خپلې ازموینې د پایلو له مخې اووه ورځنی پلان جوړ کړه.</p></div><button class="primary" id="openPlan" type="button">پلان وګوره</button></div><div class="placement-cta"><div><h2 id="placementCtaTitle">د انګلیسي کچه معلومه کړه</h2><p id="placementCtaText">۱۲ پوښتنې · شاوخوا ۸ دقیقې · شخصي پایله</p></div><button class="primary" id="placementStart" data-open-screen="placement" type="button">ازموینه پیل کړه</button></div><article class="panel student-overview"><div class="panelhead"><h2 id="studentOverviewTitle">زما د زده‌کوونکي معلومات</h2><span class="tag" id="studentOverviewStatus">حساب</span></div><div class="profile-detail-row"><span id="gradeCaption">ټولګی / تعلیمي درجه</span><b id="dashboardGrade">—</b></div><div class="profile-detail-row"><span id="schoolCaption">ښوونځی</span><b id="dashboardSchool">—</b></div><div class="profile-detail-row"><span id="locationCaption">ولایت او ښار</span><b id="dashboardLocation">—</b></div><div class="profile-detail-row"><span id="languageCaption">د زده‌کړې ژبه</span><b id="dashboardLanguage">—</b></div></article><article class="panel"><div class="panelhead"><h2 id="activityTitle">د زده‌کړې فعالیت</h2><span class="tag" id="activityTag">تر اوسه معلومات نشته</span></div><p class="sub" id="activityEmpty">کله چې درسونه او تمرینونه بشپړ کړې، ستا واقعي پایلې به دلته ښکاره شي. تر اوسه هېڅ جعلي شمېرې نه ښودل کېږي.</p></article></section>
 <section class="screen" id="placement"><article class="panel"><div class="panelhead"><h2 id="placementHeading">د انګلیسي کچې ازموینه</h2><span class="tag" id="placementTag">۱۲ پوښتنې</span></div><p class="sub" id="placementIntro">هره پوښتنه په دقت ولوله او تر ټولو سم ځواب وټاکه. د پایلې لپاره باید ټولو پوښتنو ته ځواب ورکړې.</p><div class="placement-meta"><span id="placementStep">پوښتنه ۱ له ۱۲</span><b id="placementScore">ځوابونه: ۰</b></div><div class="progressline"><i id="placementProgress" style="width:8.33%"></i></div><h3 id="placementQuestion" aria-live="polite"></h3><div id="placementAnswers"></div><p class="feedback" id="placementFeedback" role="status" aria-live="polite"></p><button class="primary" id="placementNext" type="button" disabled>بله پوښتنه</button><div id="placementOutcome" class="hidden"><div class="placement-result"><h3 id="placementLevel"></h3><p id="placementSummary"></p><p id="placementBreakdown"></p></div><p id="placementSaveStatus" class="feedback" role="status"></p><button class="primary" id="placementRetry" type="button">بیا ازموینه</button></div></article></section>
 <section class="screen" id="learningPlan"><article class="panel"><div class="panelhead"><h2 id="planHeading">زما شخصي زده‌کړیز پلان</h2><span class="tag" id="planLevel">B1</span></div><p class="sub" id="planIntro">دا پلان ستا د کچې او د ازموینې د مهارتونو د پایلو له مخې جوړېږي.</p><div id="planStatus" class="feedback" role="status" aria-live="polite">د پلان د جوړولو لپاره خپل حساب ته ننوزه.</div><button class="primary" id="generatePlan" type="button">زما اووه ورځنی پلان جوړ کړه</button><div id="planSummary" class="placement-result hidden"></div><div id="planDays"></div></article></section>
-<section class="screen" id="lessons"><article class="panel"><div class="panelhead"><h2 id="lessonsHeading">د انګلیسي لومړی کورس: له الفبا څخه</h2><span class="tag" id="lessonsStatus">Pre-A1 · صفر کچه</span></div><p class="sub" id="alphabetIntro">که انګلیسي الفبا نه پېژنې، له همدې ځایه پیل وکړه. هر توری وټاکه او نوم، غږ او بېلګه یې زده کړه.</p><div class="alphabet-progress"><b id="alphabetProgressText">۰ له ۲۶ تورو زده شوي</b><div class="progressline"><i id="alphabetProgressBar" style="width:0%"></i></div></div><div class="alphabet-grid" id="alphabetGrid"></div><div class="alphabet-detail"><h3 id="letterPair">A a</h3><p><b id="letterNameLabel">د توري نوم:</b> <span id="letterName">اې (ay)</span></p><p><b id="letterSoundLabel">عام غږ:</b> <span id="letterSound">اَ</span></p><p><b id="letterExampleLabel">د بېلګې کلمه:</b> <span id="letterExample">Apple — مڼه</span></p><p id="letterTip">د انګلیسي توري غږ په کلمو کې بدلېدای شي.</p><button class="primary" id="markLetterLearned" type="button">دا توری مې زده کړ</button><p class="feedback" id="alphabetSaveStatus" role="status"></p></div></article></section>
+<section class="screen" id="lessons"><article class="panel"><div class="panelhead"><h2 id="lessonsHeading">د انګلیسي لومړی کورس: له الفبا څخه</h2><span class="tag" id="lessonsStatus">Pre-A1 · صفر کچه</span></div><div id="courseGate" class="placement-result hidden" role="status"></div><div id="alphabetCourse"><p class="sub" id="alphabetIntro">که انګلیسي الفبا نه پېژنې، له همدې ځایه پیل وکړه. هر توری وټاکه او نوم، غږ او بېلګه یې زده کړه.</p><div class="alphabet-progress"><b id="alphabetProgressText">۰ له ۲۶ تورو زده شوي</b><div class="progressline"><i id="alphabetProgressBar" style="width:0%"></i></div></div><div class="alphabet-grid" id="alphabetGrid"></div><div class="alphabet-detail"><h3 id="letterPair">A a</h3><p><b id="letterNameLabel">د توري نوم:</b> <span id="letterName">اې (ay)</span></p><p><b id="letterSoundLabel">عام غږ:</b> <span id="letterSound">اَ</span></p><p><b id="letterExampleLabel">د بېلګې کلمه:</b> <span id="letterExample">Apple — مڼه</span></p><p id="letterTip">د انګلیسي توري غږ په کلمو کې بدلېدای شي.</p><button class="primary" id="markLetterLearned" type="button">دا توری مې زده کړ</button><p class="feedback" id="alphabetSaveStatus" role="status"></p></div></div></article></section>
 
 <section class="screen" id="progress"><article class="panel"><h2 id="progressHeading">زما پرمختګ</h2><p class="sub" id="progressIntro">یوازې ثبت شوې پایلې به دلته ښکاره شي.</p><div id="progressAssessment" class="placement-result"><p id="progressAssessmentText">تر اوسه د کچې ازموینه نه ده ثبت شوې.</p></div><p class="sub" id="progressActivityEmpty">د درسونو او تمرینونو د فعالیت ثبت به په راتلونکو پړاوونو کې ورزیات شي.</p></article></section>
 <section class="screen" id="more"><article class="panel"><h2 id="moreHeading">نورې برخې</h2><div class="subject"><span class="subjectico">👤</span><div><b id="moreProfileTitle">شخصي پروفایل</b><small id="moreProfileText">ستا د حساب معلومات د پروفایل په برخه کې خوندي دي.</small></div></div><div class="subject"><span class="subjectico">🔔</span><div><b id="moreNotificationsTitle">خبرتیاوې</b><small id="moreNotificationsText">د خبرتیاوو سیستم لا نه دی فعال شوی.</small></div></div><div class="subject"><span class="subjectico">🌐</span><div><b id="moreLanguageTitle">ژبه</b><small id="moreLanguageText">د ژبې د بدلولو تڼۍ له پاسه کار واخله.</small></div></div></article></section>
@@ -190,6 +190,7 @@ function applyFikrLanguage(language){
  langButton.textContent=language==='ps'?'English':'Pashto';
  langButton.setAttribute('aria-label',language==='ps'?'ژبه انګلیسي ته واړوئ':'Switch interface to Pashto');
   updatePlacementLanguage();
+ window.fikrRefreshCourseAccess?.();
  localizePageDigits(language);
  try{localStorage.setItem('fikr-language',language);}catch(error){}
 }
@@ -230,8 +231,30 @@ window.fikrSavePlacementResult=async result=>{
 const $=id=>document.getElementById(id);
 let mode="register", currentUser=null;
 let studentProfile=null;
+function renderCourseAccess(){
+ const en=english(),level=studentProfile?.placementAssessment?.level||"";
+ const alphabet=$("alphabetCourse"),gate=$("courseGate");
+ const beginner=level==="Pre-A1";
+ alphabet?.classList.toggle("hidden",!beginner);
+ gate?.classList.toggle("hidden",beginner);
+ if(beginner){
+  $("lessonsHeading").textContent=en?"Pre-A1 English course: Alphabet":"د انګلیسي Pre-A1 کورس: الفبا";
+  $("lessonsStatus").textContent="Pre-A1";
+  $("alphabetIntro").textContent=en?"Learn letter names, sounds and example words.":"د تورو نومونه، غږونه او بېلګې زده کړه.";
+ }else if(!level){
+  $("lessonsHeading").textContent=en?"Your English course":"ستا د انګلیسي کورس";
+  $("lessonsStatus").textContent=en?"Assessment required":"ازموینه اړینه ده";
+  gate.textContent=en?"Complete the English placement assessment first. Alphabet lessons are shown only to true Pre-A1 beginners.":"لومړی د انګلیسي کچې ازموینه بشپړه کړه. د الفبا درسونه یوازې د Pre-A1 بشپړو پیل‌کوونکو لپاره دي.";
+ }else{
+  $("lessonsHeading").textContent=en?"Your English course":"ستا د انګلیسي کورس";
+  $("lessonsStatus").textContent=level;
+  gate.textContent=en?"Your assessed level is "+level+". Alphabet lessons are hidden. Level-specific course lessons are not available yet.":"ستا اټکلي کچه "+level+" ده. د الفبا درسونه پټ شوي؛ د همدې کچې ځانګړي درسونه لا نه دي چمتو شوي.";
+ }
+}
+window.fikrRefreshCourseAccess=renderCourseAccess;
 function renderStudentProfile(){
  const en=english(),p=studentProfile||{};
+ renderCourseAccess();
  const name=currentUser?.displayName||currentUser?.email?.split("@")[0]||(en?"student":"زده‌کوونکی");
  $("welcomeTitle").textContent=(en?"Welcome, ":"ښه راغلې، ")+name+"! 👋";
  $("welcomeDate").textContent=new Date().toLocaleDateString(en?"en-US":"ps-AF",{weekday:"long",year:"numeric",month:"long",day:"numeric"});
