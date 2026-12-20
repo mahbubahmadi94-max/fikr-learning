@@ -97,13 +97,14 @@ test('student sees the actual lesson material and teacher key is collapsed',asyn
   await expect(page.locator('#courseLessonView h3')).toContainText('الفبا او لیکدود');
   await expect(page.locator('#courseLessonView')).toContainText('۲۶ غټ او کوچني توري');
   await expect(page.locator('#courseLessonView')).toContainText('What is your name?');
-  await expect(page.locator('#courseLessonView details')).toBeHidden();
+  await expect(page.locator('#courseLessonView details')).not.toHaveAttribute('open');
   await page.locator('#courseLessonView summary').click();
-  await expect(page.locator('#courseLessonView details')).toBeVisible();
+  await expect(page.locator('#courseLessonView details')).toHaveAttribute('open','');
 });
 
 test('lessons unlock sequentially after the learner marks the previous lesson complete',async({page})=>{
   await page.goto('/');
+  await page.locator('#lang').click();
   await page.locator('[data-open-screen="lessons"]').click();
   const lessons=page.locator('#courseLessons .course-lesson');
   await expect(lessons).toHaveCount(48);
@@ -112,7 +113,7 @@ test('lessons unlock sequentially after the learner marks the previous lesson co
   await page.locator('#courseLessonView .course-done').click();
   await expect(lessons.nth(1)).toBeEnabled();
   await expect(lessons.nth(2)).toBeDisabled();
-  await expect(page.locator('#courseProgressText')).toContainText('۱ له ۴۸');
+  await expect(page.locator('#courseProgressText')).toContainText('1 of 48');
 });
 
 test('saved Beginner 1 progress is shown and old level progress is not counted',async({page})=>{
