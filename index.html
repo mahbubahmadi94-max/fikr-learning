@@ -10,8 +10,8 @@
 <style>
 :root{--navy:#0b2a63;--blue:#1f6fe0;--cyan:#20b9c8;--gold:#f2b544;--ink:#152e55;--muted:#71829d;--bg:#eaf2ff;--card:#fff;--line:#e0e9f6;--shadow:0 12px 32px #143a7012}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans Arabic",Tahoma,sans-serif;line-height:1.7}button{font:inherit;cursor:pointer}.profile-detail-row{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13px}.profile-detail-row:last-child{border-bottom:0}.profile-detail-row span{color:var(--muted)}.profile-detail-row b{text-align:end;overflow-wrap:anywhere}.shell{max-width:1180px;margin:auto;padding:20px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}.brand{display:flex;align-items:center;gap:11px;color:var(--navy);font-size:25px;font-weight:800}.mark{width:47px;height:47px;border-radius:15px;background:linear-gradient(145deg,#35d5dc,#1f6fe0);display:grid;place-items:center;color:white;font-size:26px;box-shadow:0 7px 18px #1f6fe033}.brand small{display:block;font:700 9px "Noto Sans",sans-serif;letter-spacing:2px;color:#8194b0;margin-top:-5px}.actions{display:flex;gap:8px}.accountbtn{border:0;background:var(--blue);color:#fff;border-radius:12px;padding:9px 12px;font-weight:800;font-size:12px}.auth-backdrop{position:fixed;inset:0;background:#071a36aa;z-index:20;display:none;align-items:center;justify-content:center;padding:18px}.auth-backdrop.open{display:flex}
-body.auth-pending .shell>header,body.auth-pending .shell>main,body.auth-pending .shell>.bottomnav,
-body.auth-required .shell>header,body.auth-required .shell>main,body.auth-required .shell>.bottomnav{display:none!important}
+body.auth-pending .shell>header,body.auth-pending .shell>.welcome,body.auth-pending .shell>main,body.auth-pending .shell>.bottomnav,body.auth-pending .shell>.notice,
+body.auth-required .shell>header,body.auth-required .shell>.welcome,body.auth-required .shell>main,body.auth-required .shell>.bottomnav,body.auth-required .shell>.notice{display:none!important}
 body.auth-pending .auth-backdrop,body.auth-required .auth-backdrop{display:flex!important}
 body.auth-required .auth-close,body.auth-required #authLogout{display:none!important}
 body.auth-required .auth-backdrop{background:var(--bg);z-index:100;padding:20px}
@@ -26,7 +26,7 @@ body.auth-pending .auth-backdrop{background:var(--bg);z-index:100}
 <body class="auth-pending">
 
 <div class="shell">
-<header class="top"><div class="brand"><span class="mark">ف</span><span>فکر<small>LEARN · PRACTICE · GROW</small></span></div><div class="actions"><button class="accountbtn" id="accountBtn" type="button">حساب / ننوتل</button><button class="iconbtn" aria-label="خبرتیاوې">♧</button><button class="lang" id="lang">English</button></div><div class="profile"><span class="avatar">👨🏻‍🎓</span><span><b>مېلمه زده‌کوونکی</b><small>حساب ته نه دی ننوتلی</small></span></div></header>
+<header class="top"><div class="brand"><span class="mark">ف</span><span>فکر<small>LEARN · PRACTICE · GROW</small></span></div><div class="actions"><button class="accountbtn" id="accountBtn" type="button">حساب / ننوتل</button><button class="iconbtn" type="button" aria-label="خبرتیاوې" title="د خبرتیاوو سیستم لا نه دی فعال شوی" disabled>♧</button><button class="lang" id="lang">English</button></div><div class="profile"><span class="avatar">👨🏻‍🎓</span><span><b>مېلمه زده‌کوونکی</b><small>حساب ته نه دی ننوتلی</small></span></div></header>
 <section class="welcome"><div><div class="date" id="welcomeDate">نن</div><h1 id="welcomeTitle">ښه راغلې!</h1><p id="welcomeMessage">د خپلې زده‌کړې سفر له خپلې کچې ازموینې څخه پیل کړه.</p></div><div style="font-size:52px">🎓</div></section>
 <div class="auth-backdrop" id="authBackdrop" role="dialog" aria-modal="true" aria-labelledby="authTitle"><div class="auth-card"><button class="auth-close" id="authClose" type="button" aria-label="Close">×</button><button class="auth-language" id="authLang" type="button">English</button><h2 id="authTitle">د زده‌کوونکي حساب</h2><p id="authIntro">خپل حساب جوړ کړه یا خپل حساب ته ننوځه.</p><form id="authForm"><div id="nameField"><label for="authName" id="nameLabel">بشپړ نوم</label><input id="authName" autocomplete="name" maxlength="80"></div><div id="studentFields"><label for="studentGrade" id="gradeLabel">ټولګی / تعلیمي درجه</label><input id="studentGrade" maxlength="40" required><label for="studentSchool" id="schoolLabel">د ښوونځي نوم</label><input id="studentSchool" maxlength="100" required><label for="studentLocation" id="locationLabel">ولایت او ښار</label><input id="studentLocation" maxlength="100" required><label for="studentLanguage" id="languageLabel">د زده‌کړې غوره ژبه</label><select id="studentLanguage" required><option value="ps">پښتو</option><option value="en">English</option><option value="fa">دري</option></select></div><label for="authEmail" id="emailLabel">برېښنالیک</label><input id="authEmail" type="email" autocomplete="email" required><label for="authPassword" id="passwordLabel">پټ نوم</label><input id="authPassword" type="password" autocomplete="current-password" minlength="6" required><p class="auth-error" id="authError" role="alert"></p><div class="auth-actions"><button class="primary" id="authSubmit" type="submit">حساب جوړ کړه</button><button class="auth-secondary" id="authMode" type="button">حساب لرم</button></div></form><button class="auth-secondary hidden" id="authLogout" type="button">له حسابه وتل</button></div></div>
 <main>
@@ -42,6 +42,7 @@ body.auth-pending .auth-backdrop{background:var(--bg);z-index:100}
 
 </div>
 <script>
+let fikrLanguage='ps';
 function openScreen(id){const target=document.getElementById(id);if(!target||!target.classList.contains('screen'))return false;document.querySelectorAll('.screen').forEach(x=>x.classList.toggle('active',x===target));document.querySelectorAll('.bottomnav button').forEach(x=>x.classList.toggle('active',x.dataset.screen===id));try{window.scrollTo({top:0,behavior:'smooth'});}catch(error){window.scrollTo(0,0);}return true;}
 function localizePageDigits(language=fikrLanguage){
  const westernDigits='0123456789',easternDigits='۰۱۲۳۴۵۶۷۸۹';
@@ -71,6 +72,7 @@ function drawAlphabet(){
 }
 document.getElementById('markLetterLearned').addEventListener('click',async()=>{const letter=alphabetData[alphabetSelected][0];if(!alphabetLearned.includes(letter))alphabetLearned.push(letter);drawAlphabet();const status=document.getElementById('alphabetSaveStatus');if(window.fikrSaveAlphabetProgress){try{await window.fikrSaveAlphabetProgress(alphabetLearned);status.textContent=fikrLanguage==='en'?'Progress saved.':'پرمختګ دې خوندي شو.';}catch(e){status.textContent=fikrLanguage==='en'?'Could not save progress.':'پرمختګ خوندي نه شو.';}}else status.textContent=fikrLanguage==='en'?'Sign in to save progress permanently.':'د دایمي ثبت لپاره خپل حساب ته ننوځه.';});
 drawAlphabet();
+window.fikrSetAlphabetProgress=letters=>{alphabetLearned=Array.isArray(letters)?[...new Set(letters.filter(letter=>alphabetData.some(item=>item[0]===letter)))]:[];drawAlphabet();};
 
 const placementQuestions=[
  {skill:'grammar',q:'Choose the correct sentence.',ps:'سمه جمله وټاکه.',a:['He go to school every day.','He goes to school every day.','He going to school every day.'],ap:['He go to school every day.','He goes to school every day.','He going to school every day.'],correct:1},
@@ -197,7 +199,6 @@ function applyFikrLanguage(language){
  try{localStorage.setItem('fikr-language',language);}catch(error){}
 }
 
-let fikrLanguage='ps';
 try{const savedLanguage=localStorage.getItem('fikr-language');if(savedLanguage==='ps'||savedLanguage==='en')fikrLanguage=savedLanguage;}catch(error){}
 applyFikrLanguage(fikrLanguage);
 
@@ -311,6 +312,7 @@ async function syncStudentProfile(user){
  const profileRef=doc(db,"users",user.uid);
  const snap=await getDoc(profileRef);
  studentProfile=snap.exists()?snap.data():{};
+ window.fikrSetAlphabetProgress?.(studentProfile.alphabetProgress?.completedLetters||[]);
  renderStudentProfile();
  await setDoc(profileRef,{
   uid:user.uid,
