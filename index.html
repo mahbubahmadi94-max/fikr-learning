@@ -153,6 +153,7 @@ function renderPlacementQuestion(){
  (en?item.a:item.ap).forEach((answer,index)=>{const b=document.createElement('button');b.type='button';b.className='placement-option';b.textContent=answer;b.addEventListener('click',()=>{if(placementAnswers[placementIndex]!==undefined)return;placementAnswers[placementIndex]=index;wrap.querySelectorAll('button').forEach((button,i)=>{button.disabled=true;if(i===index)button.classList.add('selected');});document.getElementById('placementNext').disabled=false;document.getElementById('placementScore').textContent=en?'Answered: '+placementAnswers.length:'ځوابونه: '+placementAnswers.length;});wrap.appendChild(b);});
  document.getElementById('placementNext').disabled=placementAnswers[placementIndex]===undefined;
  document.getElementById('placementFeedback').textContent='';
+ localizePageDigits();
 }
 function placementLevel(score){if(score<=3)return {code:'A1',ps:'پیل کوونکی',en:'Beginner',summaryPs:'د انګلیسي بنسټیزو کلمو او ساده جملو څخه پیل کول مناسب دي.',summaryEn:'Start with basic English words and simple sentences.'};if(score<=6)return {code:'A2',ps:'بنسټیزه کچه',en:'Elementary',summaryPs:'ته بنسټیز معلومات لرې؛ د ورځنیو خبرو او ګرامر تمرین ته اړتیا ده.',summaryEn:'You have basic knowledge; practise everyday communication and grammar.'};if(score<=9)return {code:'B1',ps:'منځنۍ کچه',en:'Intermediate',summaryPs:'ته د ډېرو عامو موضوعاتو د پوهېدو وړتیا لرې؛ د لوستلو او جملو جوړولو تمرین ته دوام ورکړه.',summaryEn:'You can handle many familiar topics; keep practising reading and sentence building.'};return {code:'B2',ps:'لوړه منځنۍ کچه',en:'Upper-intermediate',summaryPs:'ستا بنسټ پیاوړی ښکاري؛ اوس پر پېچلو متنونو او دقیقې ژبې تمرکز وکړه.',summaryEn:'Your foundation appears strong; focus on complex texts and precise language.'};}
 async function finishPlacement(){
@@ -166,6 +167,7 @@ async function finishPlacement(){
  document.getElementById('placementSummary').textContent=(en?level.summaryEn:level.summaryPs)+' '+(en?'Score: ':'پایله: ')+score+'/'+placementQuestions.length;
  const labels=en?{grammar:'Grammar',vocabulary:'Vocabulary',reading:'Reading'}:{grammar:'ګرامر',vocabulary:'لغتونه',reading:'لوستل'};
  document.getElementById('placementBreakdown').textContent=Object.entries(skills).map(([key,v])=>labels[key]+': '+v.correct+'/'+v.total).join(' · ');
+ localizePageDigits();
  const status=document.getElementById('placementSaveStatus');
  if(!window.fikrSavePlacementResult){status.textContent=en?'Sign in to save this result.':'د پایلې د ثبت لپاره خپل حساب ته ننوځه.';return;}
  status.textContent=en?'Saving your result…':'پایله دې ثبتېږي…';
