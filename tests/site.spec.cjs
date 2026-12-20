@@ -14,14 +14,14 @@ test('language button switches interface direction and persists choice', async (
   await page.locator('#lang').click();
   await expect(page.locator('html')).toHaveAttribute('lang','en');
   await expect(page.locator('html')).toHaveAttribute('dir','ltr');
-  await expect(page.locator('header.top .profile small')).toHaveText('Intermediate · Demo account');
-  await expect(page.locator('header.top .profile b')).toHaveText('Ahmadullah');
+  await expect(page.locator('header.top .profile small')).toHaveText('Not signed in');
+  await expect(page.locator('header.top .profile b')).toHaveText('Guest student');
   await expect(page.locator('.stats > .stat:nth-child(3) strong')).toHaveText('5 days');
   await expect(page.locator('.actions .iconbtn')).toHaveAttribute('aria-label','Notifications');
   const englishVisibleText = await page.locator('body').innerText();
   expect(englishVisibleText).not.toMatch(/[\u0600-\u06FF]/);
   await expect(page).toHaveTitle('Fikr | Student Dashboard');
-  await expect(page.locator('header.top .profile b')).toHaveText('Ahmadullah');
+  await expect(page.locator('header.top .profile b')).toHaveText('Guest student');
   await expect(page.locator('.stats > .stat:nth-child(3) strong')).toHaveText('5 days');
   await expect(page.locator('#home h2').first()).toHaveText('Today’s lesson');
   await expect(page.locator('.stats > .stat:nth-child(1) span:not(.ico)')).toHaveText('English progress');
@@ -34,8 +34,8 @@ test('language button switches interface direction and persists choice', async (
   await page.locator('#lang').click();
   await expect(page.locator('html')).toHaveAttribute('lang','ps');
   await expect(page.locator('html')).toHaveAttribute('dir','rtl');
-  await expect(page.locator('header.top .profile small')).toHaveText('منځنۍ کچه · د نمونې حساب');
-  await expect(page.locator('header.top .profile b')).toHaveText('احمدالله');
+  await expect(page.locator('header.top .profile small')).toHaveText('حساب ته نه دی ننوتلی');
+  await expect(page.locator('header.top .profile b')).toHaveText('مېلمه زده‌کوونکی');
   await expect(page.locator('.stats > .stat:nth-child(3) strong')).toHaveText('۵ ورځې');
   await expect(page.locator('.actions .iconbtn')).toHaveAttribute('aria-label','خبرتیاوې');
   await expect(page).toHaveTitle('فکر | د زده‌کوونکي ډشبورډ');
@@ -55,7 +55,7 @@ test('language button switches interface direction and persists choice', async (
   await expect(page.locator('#progress p:last-child')).toContainText('حروف اضافه (Prepositions)');
   await expect(page.locator('#progress p:last-child')).toContainText('تېر زمان (Past tense)');
   await page.locator('.bottomnav [data-open-screen="home"]').click();
-  await expect(page.locator('header.top .profile b')).toHaveText('احمدالله');
+  await expect(page.locator('header.top .profile b')).toHaveText('مېلمه زده‌کوونکی');
   await expect(page.locator('.stats > .stat:nth-child(3) strong')).toHaveText('۵ ورځې');
 });
 
@@ -101,7 +101,7 @@ test('placement assessment presents 12 questions, requires an answer, and calcul
     await page.locator('#placementNext').click();
   }
   await expect(page.locator('#placementOutcome')).toBeVisible();
-  await expect(page.locator('#placementLevel')).toHaveText('لوړه منځنۍ کچه (B2)');
+  await expect(page.locator('#placementLevel')).toHaveText('لوړه منځنۍ کچه (B۲)');
   await expect(page.locator('#placementSummary')).toContainText('۱۲/۱۲');
   await expect(page.locator('#placementBreakdown')).toContainText('ګرامر: ۵/۵');
   await expect(page.locator('#placementRetry')).toBeVisible();
