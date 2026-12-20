@@ -186,6 +186,19 @@ function applyFikrLanguage(language){
  });
  document.documentElement.lang=language;
  document.documentElement.dir=language==='ps'?'rtl':'ltr';
+ document.title=language==='en'?'Fikr | Student Dashboard':'فکر | د زده‌کوونکي ډشبورډ';
+ const description=document.querySelector('meta[name="description"]');
+ if(description)description.content=language==='en'?'Fikr: a personal learning companion for study, practice, and progress.':'فکر؛ د زده‌کړې، تمرین او پرمختګ لپاره شخصي تعلیمي ملګری.';
+ const notificationButton=document.querySelector('.actions .iconbtn');
+ if(notificationButton)notificationButton.setAttribute('aria-label',language==='en'?'Notifications':'خبرتیاوې');
+ const digitMap=language==='en'?'۰۱۲۳۴۵۶۷۸۹':'0123456789';
+ const digitSource=language==='en'?'0123456789':'۰۱۲۳۴۵۶۷۸۹';
+ const digitTable=Object.fromEntries([...digitSource].map((digit,index)=>[digit,digitMap[index]]));
+ const textWalker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+ let textNode;
+ while((textNode=textWalker.nextNode())){
+  textNode.nodeValue=[...textNode.nodeValue].map(character=>digitTable[character]||character).join('');
+ }
  document.body.style.fontFamily=language==='ps'?'"Noto Sans Arabic",Tahoma,sans-serif':'"Noto Sans",Arial,sans-serif';
  document.querySelectorAll('.question').forEach(button=>{button.style.textAlign=language==='ps'?'right':'left';});
  const profileName=document.querySelector('header.top .profile b');
