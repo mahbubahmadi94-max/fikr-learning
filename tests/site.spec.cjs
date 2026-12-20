@@ -91,15 +91,15 @@ test('the curriculum contains 48 complete lessons in a 12-week course',async({pa
   expect(audit.complete).toBeTruthy();
 });
 
-test('student sees the actual lesson material and teacher key is collapsed',async({page})=>{
+test('student sees lesson material without exposed teacher answer keys',async({page})=>{
   await page.goto('/');
   await page.locator('.bottomnav [data-open-screen="lessons"]').click();
   await expect(page.locator('#courseLessonView h3')).toContainText('الفبا او لیکدود');
   await expect(page.locator('#courseLessonView')).toContainText('۲۶ غټ او کوچني توري');
   await expect(page.locator('#courseLessonView')).toContainText('What is your name?');
-  await expect(page.locator('#courseLessonView details')).not.toHaveAttribute('open');
-  await page.locator('#courseLessonView summary').click();
-  await expect(page.locator('#courseLessonView details')).toHaveAttribute('open','');
+  await expect(page.locator('#courseLessonView details')).toHaveCount(0);
+  await expect(page.locator('#courseLessonView')).toContainText('د زده‌کړې کتنه');
+  await expect(page.locator('#courseLessonView')).not.toContainText('د استاد ځواب‌کیلي');
 });
 
 test('lessons unlock sequentially after the learner marks the previous lesson complete',async({page})=>{
