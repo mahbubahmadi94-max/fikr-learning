@@ -41,7 +41,7 @@ test('language button switches interface direction and persists choice', async (
 test('quiz completes three questions and retry starts only on request', async ({ page }) => {
   await page.goto('/');
   await page.locator('#lang').click();
-  await page.locator('[data-open-screen="exams"]').click();
+  await page.locator('.bottomnav [data-open-screen="exams"]').click();
   await page.locator('#answers button').nth(1).click();
   await page.locator('#next').click();
   await page.locator('#answers button').nth(1).click();
@@ -59,7 +59,7 @@ test('quiz completes three questions and retry starts only on request', async ({
 
 test('quiz prompt and answers translate when language changes mid-question', async ({ page }) => {
   await page.goto('/');
-  await page.locator('[data-open-screen="exams"]').click();
+  await page.locator('.bottomnav [data-open-screen="exams"]').click();
   await page.locator('#lang').click();
   await expect(page.locator('#q')).toHaveText('Choose the correct sentence:');
   await page.locator('#lang').click();
