@@ -1,0 +1,28 @@
+name: Fikr website checks
+
+on:
+  push:
+    branches:
+      - main
+      - fix/site-audit-2026-12-21
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  browser-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Playwright
+        run: |
+          npm init -y
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Run website browser tests
+        run: |
+          node -e "require('http').createServer((req,res)=>{require('fs').createReadStream('index.html').pipe(res)}).listen(4173)"
+          npx playwright test --config=playwright.config.cjs
