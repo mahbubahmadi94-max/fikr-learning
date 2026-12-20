@@ -54,9 +54,9 @@ function result(session){
  const ordered=skillValues.slice().sort((a,b)=>a-b);
  const median=ordered[1]||1;
  const names=["Pre-A1","A1","A2","B1","B2","C1","C2"];
- const level=names[median]||"A1";
+ const level=names[median-1]||"Pre-A1";
  const skills={};
- for(const [key,s] of Object.entries(session.stats))skills[key]={correct:s.correct,total:s.total,estimatedLevel:names[s.highest]};
+ for(const [key,s] of Object.entries(session.stats))skills[key]={correct:s.correct,total:s.total,estimatedLevel:names[s.highest-1]||"Pre-A1"};
  return {level,skills,answers:session.answers.slice(),score:session.stats.grammar.correct+session.stats.vocabulary.correct+session.stats.reading.correct,total:session.answers.length,method:"adaptive-three-skill-screen-v1",limitations:["Listening has not been directly assessed.","Speaking has not been directly assessed.","Writing has not been directly assessed.","This is an indicative learning placement, not a CEFR certificate."]};
 }
 window.FikrDiagnostic={levels,createSession,next,answer,result};
