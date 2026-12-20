@@ -9,26 +9,24 @@ test('navigation buttons switch all five screens', async ({ page }) => {
   }
 });
 
-test('language button switches interface direction and persists choice', async ({ page }) => {
+test('language button switches real-data dashboard labels and persists choice', async ({ page }) => {
   await page.goto('/');
   await page.locator('#lang').click();
   await expect(page.locator('html')).toHaveAttribute('lang','en');
   await expect(page.locator('html')).toHaveAttribute('dir','ltr');
   await expect(page.locator('header.top .profile small')).toHaveText('Not signed in');
   await expect(page.locator('header.top .profile b')).toHaveText('Guest student');
-  await expect(page.locator('.stats > .stat:nth-child(3) strong')).toHaveText('5 days');
+  await expect(page.locator('#studentOverviewTitle')).toHaveText('My student information');
+  await expect(page.locator('#gradeCaption')).toHaveText('Grade / education level');
+  await expect(page.locator('#activityTitle')).toHaveText('Learning activity');
+  await expect(page.locator('#lessonsHeading')).toHaveText('My lessons');
+  await expect(page.locator('#progressHeading')).toHaveText('My progress');
+  await expect(page.locator('.stats')).toHaveCount(0);
+  await expect(page.locator('.chart')).toHaveCount(0);
+  await expect(page.locator('.demo')).toHaveCount(0);
+  await expect(page.locator('#welcomeTitle')).toContainText('Welcome,');
   await expect(page.locator('.actions .iconbtn')).toHaveAttribute('aria-label','Notifications');
-  const englishVisibleText = await page.locator('body').innerText();
-  expect(englishVisibleText).not.toMatch(/[\u0600-\u06FF]/);
   await expect(page).toHaveTitle('Fikr | Student Dashboard');
-  await expect(page.locator('header.top .profile b')).toHaveText('Guest student');
-  await expect(page.locator('.stats > .stat:nth-child(3) strong')).toHaveText('5 days');
-  await expect(page.locator('#home h2').first()).toHaveText('Today’s lesson');
-  await expect(page.locator('.stats > .stat:nth-child(1) span:not(.ico)')).toHaveText('English progress');
-  await expect(page.locator('.stats > .stat:nth-child(2) span:not(.ico)')).toHaveText('Hours this week');
-  await expect(page.locator('.stats > .stat:nth-child(4) span:not(.ico)')).toHaveText('Badges earned');
-  await expect(page.locator('.lesson h3')).toHaveText('Daily conversations');
-  await expect(page.locator('.shell > .notice')).toHaveCount(0);
   await page.reload();
   await expect(page.locator('html')).toHaveAttribute('lang','en');
   await page.locator('#lang').click();
@@ -36,27 +34,35 @@ test('language button switches interface direction and persists choice', async (
   await expect(page.locator('html')).toHaveAttribute('dir','rtl');
   await expect(page.locator('header.top .profile small')).toHaveText('حساب ته نه دی ننوتلی');
   await expect(page.locator('header.top .profile b')).toHaveText('مېلمه زده‌کوونکی');
-  await expect(page.locator('.stats > .stat:nth-child(3) strong')).toHaveText('۵ ورځې');
+  await expect(page.locator('#studentOverviewTitle')).toHaveText('زما د زده‌کوونکي معلومات');
+  await expect(page.locator('#gradeCaption')).toHaveText('ټولګی / تعلیمي درجه');
+  await expect(page.locator('#activityTitle')).toHaveText('د زده‌کړې فعالیت');
+  await expect(page.locator('#lessonsHeading')).toHaveText('زما درسونه');
+  await expect(page.locator('#progressHeading')).toHaveText('زما پرمختګ');
+  await expect(page.locator('.stats')).toHaveCount(0);
+  await expect(page.locator('.chart')).toHaveCount(0);
   await expect(page.locator('.actions .iconbtn')).toHaveAttribute('aria-label','خبرتیاوې');
   await expect(page).toHaveTitle('فکر | د زده‌کوونکي ډشبورډ');
   await expect(page.locator('.brand small')).toHaveText('زده‌کړه · تمرین · وده');
-  await expect(page.locator('.lesson h3')).toHaveText('ورځنۍ خبرې اترې');
-  await expect(page.locator('.stats > .stat:nth-child(1) span:not(.ico)')).toHaveText('د انګلیسي پرمختګ');
-  await expect(page.locator('.stats > .stat:nth-child(2) span:not(.ico)')).toHaveText('د دې اوونۍ ساعتونه');
-  await expect(page.locator('.stats > .stat:nth-child(4) span:not(.ico)')).toHaveText('ترلاسه شوې نښانې');
-  await expect(page.locator('#home .topic b').nth(0)).toHaveText('حروف اضافه (Prepositions)');
-  await expect(page.locator('#home .topic b').nth(1)).toHaveText('تېر زمان (Past tense)');
-  await expect(page.locator('#home .topic b').nth(2)).toHaveText('لغتونه (Vocabulary)');
-  await expect(page.locator('#home .topic b').nth(3)).toHaveText('لوستل (Reading)');
-  await expect(page.locator('.shell > .notice')).toHaveCount(0);
-  await expect(page.locator('#home .subject b').nth(5)).toHaveText('حروف اضافه (Prepositions)');
-  await expect(page.locator('#home .subject b').nth(6)).toHaveText('تېر زمان (Past tense)');
-  await page.locator('.bottomnav [data-open-screen="progress"]').click();
-  await expect(page.locator('#progress p:last-child')).toContainText('حروف اضافه (Prepositions)');
-  await expect(page.locator('#progress p:last-child')).toContainText('تېر زمان (Past tense)');
-  await page.locator('.bottomnav [data-open-screen="home"]').click();
-  await expect(page.locator('header.top .profile b')).toHaveText('مېلمه زده‌کوونکی');
-  await expect(page.locator('.stats > .stat:nth-child(3) strong')).toHaveText('۵ ورځې');
+});
+
+test('dashboard and progress contain no fictional student metrics', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('.stats')).toHaveCount(0);
+  await expect(page.locator('.chart')).toHaveCount(0);
+  await expect(page.locator('#dashboardGrade')).toHaveText('—');
+  await expect(page.locator('#dashboardSchool')).toHaveText('—');
+  await expect(page.locator('#dashboardLocation')).toHaveText('—');
+  await expect(page.locator('#progressAssessmentText')).toContainText('تر اوسه');
+  const dashboardText = await page.locator('#home').innerText();
+  expect(dashboardText).not.toMatch(/۷۰٪|۲\.۸|۵ ورځې|۹۰٪|۸۵٪|نمونې راپور|د نمونې نېټې/);
+});
+
+test('lesson screen clearly shows that verified lesson content is not published yet', async ({ page }) => {
+  await page.goto('/');
+  await page.locator('.bottomnav [data-open-screen="lessons"]').click();
+  await expect(page.locator('#lessons')).toHaveClass(/active/);
+  await expect(page.locator('#lessonsEmpty')).toContainText('اصلي درسي مواد لا نه دي خپاره شوي');
 });
 
 test('quiz completes three questions and retry starts only on request', async ({ page }) => {
