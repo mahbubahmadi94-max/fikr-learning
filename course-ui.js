@@ -43,11 +43,10 @@ function showLesson(){
   section.appendChild(node("p","",lesson[key]));
   view.appendChild(section);
  });
- const details=node("details","course-answer-key");
- details.appendChild(node("summary","",copy("د استاد ارزونه او د ځوابونو لارښود","Teacher assessment and answer guide")));
- details.appendChild(node("p","",lesson.assessment||""));
- if(lesson.teacherNotes)details.appendChild(node("p","",lesson.teacherNotes));
- view.appendChild(details);
+ const assessment=node("section","course-book-section course-assessment-note");
+ assessment.appendChild(node("h4","",copy("د زده‌کړې کتنه","Lesson check")));
+ assessment.appendChild(node("p","",copy("د دې درس پنځه ارزونې پوښتنې له استاد سره په خپلواکه توګه ځواب کړه. د ځوابونو لارښود یوازې د استاد په جلا کتابچه کې دی.","Answer the five lesson-check questions independently with your teacher. The answer guide is kept in the separate teacher book.")));
+ view.appendChild(assessment);
  const done=completed.includes(lesson.id);
  const action=node("button","primary course-done",done?copy("دا درس بشپړ شوی","Lesson completed"):copy("درس بشپړ کړه او بل درس خلاص کړه","Complete lesson and unlock next"));
  action.type="button";action.disabled=done;
