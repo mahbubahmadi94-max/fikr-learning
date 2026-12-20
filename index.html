@@ -50,7 +50,7 @@ function localizePageDigits(language=fikrLanguage){
  const digitTable=Object.fromEntries([...digitSource].map((digit,index)=>[digit,digitTarget[index]]));
  const textWalker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
  let textNode;
- while((textNode=textWalker.nextNode()))textNode.nodeValue=[...textNode.nodeValue].map(character=>digitTable[character]||character).join('');
+ while((textNode=textWalker.nextNode()))textNode.nodeValue=[...textNode.nodeValue].map(character=>digitTable[character]||character).join('').replace(/[٪%]/g,language==='en'?'%':'٪');
 }
 function renderQuestion(){
  const item=quizQuestions[questionIndex];
@@ -212,7 +212,7 @@ function applyFikrLanguage(language){
  const streakValue=document.querySelector('.stats > .stat:nth-child(3) strong');
  if(streakValue)streakValue.textContent=language==='en'?'5 days':'۵ ورځې';
  const langButton=document.getElementById('lang');
- langButton.textContent=language==='ps'?'English':'پښتو';
+ langButton.textContent=language==='ps'?'English':'Pashto';
  langButton.setAttribute('aria-label',language==='ps'?'Switch interface to English':'ژبه پښتو ته واړوئ');
  updateQuizLanguage();
  localizePageDigits(language);
