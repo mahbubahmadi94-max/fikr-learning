@@ -41,6 +41,7 @@ body.auth-pending .auth-backdrop{background:var(--bg);z-index:100}
 <nav class="bottomnav"><button class="active" data-screen="home" data-open-screen="home"><span>⌂</span>کور</button><button data-screen="lessons" data-open-screen="lessons"><span>▤</span>زما درسونه</button><button data-screen="placement" data-open-screen="placement"><span>☑</span>د کچې ازموینه</button><button data-screen="progress" data-open-screen="progress"><span>↗</span>پرمختګ</button><button data-screen="more" data-open-screen="more"><span>•••</span>نور</button></nav>
 
 </div>
+<script src="./learning-engine.js"></script>
 <script>
 let fikrLanguage='ps';
 function openScreen(id){const target=document.getElementById(id);if(!target||!target.classList.contains('screen'))return false;document.querySelectorAll('.screen').forEach(x=>x.classList.toggle('active',x===target));document.querySelectorAll('.bottomnav button').forEach(x=>x.classList.toggle('active',x.dataset.screen===id));try{window.scrollTo({top:0,behavior:'smooth'});}catch(error){window.scrollTo(0,0);}return true;}
@@ -228,7 +229,7 @@ window.fikrSaveAlphabetProgress=async letters=>{if(!auth.currentUser)throw new E
 window.fikrSavePlacementResult=async result=>{
  if(!auth.currentUser)throw new Error("Sign-in required");
  await setDoc(doc(db,"users",auth.currentUser.uid),{
-  placementAssessment:{score:result.score,total:result.total,level:result.level,skills:result.skills,answers:result.answers,completedAt:serverTimestamp()},
+  placementAssessment:{score:result.score,total:result.total,level:result.level,skills:result.skills,answers:result.answers,method:result.method||'legacy',limitations:result.limitations||[],completedAt:serverTimestamp()},
   updatedAt:serverTimestamp()
  },{merge:true});
 };
