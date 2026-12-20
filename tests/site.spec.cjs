@@ -15,6 +15,8 @@ test('language button switches interface direction and persists choice', async (
   await expect(page.locator('html')).toHaveAttribute('lang','en');
   await expect(page.locator('html')).toHaveAttribute('dir','ltr');
   await expect(page.locator('header.top .profile small')).toHaveText('Intermediate · Demo account');
+  await expect(page.locator('header.top .profile b')).toHaveText('Ahmadullah');
+  await expect(page.locator('.stats > .stat:nth-child(3) strong')).toHaveText('5 days');
   await expect(page.locator('#home h2').first()).toHaveText('Today’s lesson');
   await page.reload();
   await expect(page.locator('html')).toHaveAttribute('lang','en');
@@ -22,6 +24,8 @@ test('language button switches interface direction and persists choice', async (
   await expect(page.locator('html')).toHaveAttribute('lang','ps');
   await expect(page.locator('html')).toHaveAttribute('dir','rtl');
   await expect(page.locator('header.top .profile small')).toHaveText('منځنۍ کچه · د نمونې حساب');
+  await expect(page.locator('header.top .profile b')).toHaveText('احمدالله');
+  await expect(page.locator('.stats > .stat:nth-child(3) strong')).toHaveText('۵ ورځې');
 });
 
 test('quiz completes three questions and retry starts only on request', async ({ page }) => {
