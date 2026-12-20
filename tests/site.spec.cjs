@@ -103,7 +103,7 @@ test('placement assessment presents 12 questions, requires an answer, and calcul
   await expect(page.locator('#placementOutcome')).toBeVisible();
   await expect(page.locator('#placementLevel')).toHaveText('لوړه منځنۍ کچه (B2)');
   await expect(page.locator('#placementSummary')).toContainText('۱۲/۱۲');
-  await expect(page.locator('#placementBreakdown')).toContainText('ګرامر: ۴/۴');
+  await expect(page.locator('#placementBreakdown')).toContainText('ګرامر: ۵/۵');
   await expect(page.locator('#placementRetry')).toBeVisible();
   await page.locator('#placementRetry').click();
   await expect(page.locator('#placementStep')).toHaveText('پوښتنه ۱ له ۱۲');
