@@ -87,3 +87,38 @@ test('quiz prompt and answers translate when language changes mid-question', asy
   await expect(page.locator('#q')).toHaveText('سمه جمله وټاکه:');
   await expect(page.locator('#quiz-score')).toContainText('نمرې');
 });
+
+test('placement assessment presents 12 questions, requires an answer, and calculates the level', async ({ page }) => {
+  await page.goto('/');
+  await page.locator('#placementStart').click();
+  await expect(page.locator('#placement')).toHaveClass(/active/);
+  await expect(page.locator('#placementStep')).toHaveText('پوښتنه ۱ له ۱۲');
+  await expect(page.locator('#placementNext')).toBeDisabled();
+  const correctAnswers = [1,0,1,1,1,0,1,1,0,1,0,0];
+  for (let i = 0; i < correctAnswers.length; i++) {
+    await page.locator('#placementAnswers button').nth(correctAnswers[i]).click();
+    await expect(page.locator('#placementNext')).toBeEnabled();
+    await page.locator('#placementNext').click();
+  }
+  await expect(page.locator('#placementOutcome')).toBeVisible();
+  await expect(page.locator('#placementLevel')).toHaveText('لوړه منځنۍ کچه (B2)');
+  await expect(page.locator('#placementSummary')).toContainText('۱۲/۱۲');
+  await expect(page.locator('#placementBreakdown')).toContainText('ګرامر: ۴/۴');
+  await expect(page.locator('#placementRetry')).toBeVisible();
+  await page.locator('#placementRetry').click();
+  await expect(page.locator('#placementStep')).toHaveText('پوښتنه ۱ له ۱۲');
+  await expect(page.locator('#placementNext')).toBeDisabled();
+});
+
+test('placement assessment interface switches to English and back', async ({ page }) => {
+  await page.goto('/');
+  await page.locator('#lang').click();
+  await page.locator('#placementStart').click();
+  await expect(page.locator('#placementHeading')).toHaveText('English placement assessment');
+  await expect(page.locator('#placementStep')).toHaveText('Question 1 of 12');
+  await expect(page.locator('#placementQuestion')).toHaveText('Choose the correct sentence.');
+  await page.locator('#lang').click();
+  await expect(page.locator('#placementHeading')).toHaveText('د انګلیسي کچې ازموینه');
+  await expect(page.locator('#placementStep')).toHaveText('پوښتنه ۱ له ۱۲');
+  await expect(page.locator('#placementQuestion')).toHaveText('سمه جمله وټاکه.');
+});
