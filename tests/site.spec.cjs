@@ -249,7 +249,7 @@ test('placement assessment interface switches to English and back', async ({ pag
   await expect(page.locator('#placementQuestion')).toHaveText('Choose the correct sentence.');
   await page.locator('#lang').click();
   await expect(page.locator('#placementHeading')).toHaveText('د انګلیسي کچې ازموینه');
-  await expect(page.locator('#placementStep')).toHaveText('پوښتنه ۱ له ۱۲');
+  await expect(page.locator('#placementStep')).toHaveText('تطبيقي پوښتنه ۱ · تر ۱۲ پورې');
   await expect(page.locator('#placementQuestion')).toHaveText('سمه جمله وټاکه.');
 });
 
