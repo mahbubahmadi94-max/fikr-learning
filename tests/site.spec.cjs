@@ -155,6 +155,47 @@ test('signed-in student profile fields load from Firestore and render on dashboa
   expect(pageErrors).toEqual([]);
 });
 
+test('all CEFR levels have three bilingual lessons with checked practice', async ({ page }) => {
+  await page.goto('/');
+  const audit = await page.evaluate(() => {
+    const catalog = window.FikrCurriculum;
+    return Object.fromEntries(Object.entries(catalog.levels).map(([level, lessons]) => [
+      level,
+      lessons.length === 3 && lessons.every(lesson =>
+        lesson.title?.length === 2 && lesson.goal?.length === 2 &&
+        lesson.explain?.length === 2 && lesson.task?.length === 2 &&
+        lesson.choices?.length === 2 && lesson.choices[0].length === 3 &&
+        lesson.correct >= 0 && lesson.correct < 3
+      )
+    ]));
+  });
+  expect(audit).toEqual({'Pre-A1':true,A1:true,A2:true,B1:true,B2:true,C1:true,C2:true});
+});
+
+test('B1 learner receives level-specific lessons and unlocks them by passing checks', async ({ page }) => {
+  await page.route('https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js', async route => route.fulfill({
+    status:200,contentType:'application/javascript',
+    body:"const profile={uid:'test-student-uid',displayName:'Test Student',email:'student@example.com',preferredLanguage:'en',placementAssessment:{level:'B1',score:8,total:12,skills:{grammar:{correct:3,total:4},vocabulary:{correct:3,total:4},reading:{correct:2,total:4}}},courseProgress:{}};export function getFirestore(){return {};}export function doc(db,...parts){return {path:parts.join('/')}}export async function getDoc(){return {exists:()=>true,data:()=>profile}}export async function setDoc(){}export function serverTimestamp(){return null;}"
+  }));
+  await page.goto('/');
+  await page.locator('.bottomnav [data-open-screen="lessons"]').click();
+  await expect(page.locator('#alphabetCourse')).toBeHidden();
+  await expect(page.locator('#levelCourse')).toBeVisible();
+  await expect(page.locator('#lessonsStatus')).toHaveText('B1');
+  await expect(page.locator('#courseLessons .course-lesson')).toHaveCount(3);
+  await expect(page.locator('#courseLessonView h3')).toContainText('Narrative tenses');
+  await expect(page.locator('#courseLessonView')).toContainText('Past continuous');
+  await page.locator('#courseLessonView .course-option').nth(1).click();
+  await expect(page.locator('#courseFeedback')).toContainText('Not quite');
+  await page.locator('#courseLessonView .primary').click();
+  await page.locator('#courseLessonView .course-option').nth(0).click();
+  await expect(page.locator('#courseLessonView')).toContainText('Correct');
+  await page.locator('#courseLessonView .course-done').click();
+  await expect(page.locator('#courseProgressText')).toContainText('1 of 3');
+  await expect(page.locator('#courseLessons .course-lesson').nth(1)).toBeEnabled();
+  await expect(page.locator('#courseLessons .course-lesson').nth(2)).toBeDisabled();
+});
+
 test('dashboard and progress contain no fictional student metrics', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('.stats')).toHaveCount(0);
