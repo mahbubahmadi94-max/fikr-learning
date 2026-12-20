@@ -1,4 +1,63 @@
+
+test('unauthenticated visitors can see only the account registration and sign-in screen', async ({ page }) => {
+  await page.route('https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js', async route => {
+    const body = `
+      export function getAuth(){return {currentUser:null};}
+      export function onAuthStateChanged(auth,callback){Promise.resolve().then(()=>callback(null));return ()=>{};}
+      export function createUserWithEmailAndPassword(){return Promise.resolve({user:{uid:'new-user',displayName:'New Student',email:'new@example.com'}});}
+      export function signInWithEmailAndPassword(){return Promise.resolve({user:{uid:'new-user',displayName:'New Student',email:'new@example.com'}});}
+      export function updateProfile(){return Promise.resolve();}
+      export function signOut(){return Promise.resolve();}
+    `;
+    await route.fulfill({status:200,contentType:'application/javascript',body});
+  });
+  await page.goto('/');
+  await expect(page.locator('body')).toHaveClass(/auth-required/);
+  await expect(page.locator('#authBackdrop')).toBeVisible();
+  await expect(page.locator('#authForm')).toBeVisible();
+  await expect(page.locator('main')).toBeHidden();
+  await expect(page.locator('header.top')).toBeHidden();
+  await expect(page.locator('.bottomnav')).toBeHidden();
+  await expect(page.locator('#authClose')).toBeHidden();
+  await expect(page.locator('#authLang')).toBeVisible();
+  await page.locator('#authLang').click();
+  await expect(page.locator('#authTitle')).toHaveText('Student account');
+  await page.locator('#authMode').click();
+  await expect(page.locator('#authSubmit')).toHaveText('Sign in');
+  await expect(page.locator('#authBackdrop')).toBeVisible();
+});
+
 const { test, expect } = require('@playwright/test');
+
+test.beforeEach(async ({ page }) => {
+  await page.route('https://www.gstatic.com/firebasejs/13.5.1/**', async route => {
+    const url = route.request().url();
+    let body = '';
+    if (url.endsWith('/firebase-app.js')) {
+      body = 'export function initializeApp(config){return {config};}';
+    } else if (url.endsWith('/firebase-auth.js')) {
+      body = `
+        const student={uid:'test-student-uid',displayName:'Test Student',email:'student@example.com'};
+        export function getAuth(){return {currentUser:student};}
+        export function onAuthStateChanged(auth,callback){Promise.resolve().then(()=>callback(student));return ()=>{};}
+        export function createUserWithEmailAndPassword(){return Promise.resolve({user:student});}
+        export function signInWithEmailAndPassword(){return Promise.resolve({user:student});}
+        export function updateProfile(user,profile){Object.assign(user,profile);return Promise.resolve();}
+        export function signOut(){return Promise.resolve();}
+      `;
+    } else if (url.endsWith('/firebase-firestore.js')) {
+      body = `
+        const profile={uid:'test-student-uid',displayName:'Test Student',email:'student@example.com',grade:'',school:'',location:'',preferredLanguage:'ps',profileCompleted:true};
+        export function getFirestore(){return {};}
+        export function doc(db,...parts){return {path:parts.join('/')};}
+        export async function getDoc(){return {exists:()=>true,data:()=>profile};}
+        export async function setDoc(){}
+        export function serverTimestamp(){return null;}
+      `;
+    } else return route.continue();
+    await route.fulfill({status:200,contentType:'application/javascript',body});
+  });
+});
 
 test('navigation buttons switch all five screens', async ({ page }) => {
   await page.goto('/');
@@ -14,8 +73,8 @@ test('language button switches real-data dashboard labels and persists choice', 
   await page.locator('#lang').click();
   await expect(page.locator('html')).toHaveAttribute('lang','en');
   await expect(page.locator('html')).toHaveAttribute('dir','ltr');
-  await expect(page.locator('header.top .profile small')).toHaveText('Not signed in');
-  await expect(page.locator('header.top .profile b')).toHaveText('Guest student');
+  await expect(page.locator('header.top .profile small')).toContainText('Signed-in student');
+  await expect(page.locator('header.top .profile b')).toHaveText('Test Student');
   await expect(page.locator('#studentOverviewTitle')).toHaveText('My student information');
   await expect(page.locator('#gradeCaption')).toHaveText('Grade / education level');
   await expect(page.locator('#activityTitle')).toHaveText('Learning activity');
@@ -32,8 +91,8 @@ test('language button switches real-data dashboard labels and persists choice', 
   await page.locator('#lang').click();
   await expect(page.locator('html')).toHaveAttribute('lang','ps');
   await expect(page.locator('html')).toHaveAttribute('dir','rtl');
-  await expect(page.locator('header.top .profile small')).toHaveText('حساب ته نه دی ننوتلی');
-  await expect(page.locator('header.top .profile b')).toHaveText('مېلمه زده‌کوونکی');
+  await expect(page.locator('header.top .profile small')).toContainText('ننوتلی زده‌کوونکی');
+  await expect(page.locator('header.top .profile b')).toHaveText('Test Student');
   await expect(page.locator('#studentOverviewTitle')).toHaveText('زما د زده‌کوونکي معلومات');
   await expect(page.locator('#gradeCaption')).toHaveText('ټولګی / تعلیمي درجه');
   await expect(page.locator('#activityTitle')).toHaveText('د زده‌کړې فعالیت');
@@ -113,7 +172,7 @@ test('Pre-A1 alphabet course displays all 26 letters and letter details', async 
  await expect(page.locator('#letterExample')).toContainText('Ball');
  await page.locator('#markLetterLearned').click();
  await expect(page.locator('#alphabetProgressText')).toContainText('۱ له ۲۶');
- await expect(page.locator('#alphabetSaveStatus')).toContainText('دایمي ثبت لپاره');
+ await expect(page.locator('#alphabetSaveStatus')).toContainText('پرمختګ دې خوندي شو');
 });
 test('Pre-A1 alphabet course is translated into English', async ({ page }) => {
  await page.goto('/');
@@ -195,5 +254,5 @@ test('personalized learning plan is available and requires a signed-in saved ass
   await expect(page.locator('#learningPlan')).toHaveClass(/active/);
   await expect(page.locator('#generatePlan')).toBeVisible();
   await page.locator('#generatePlan').click();
-  await expect(page.locator('#planStatus')).toContainText('خپل حساب ته ننوځه');
+  await expect(page.locator('#planStatus')).toContainText('د کچې ازموینې پایله ونه موندل شوه');
 });
