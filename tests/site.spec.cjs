@@ -101,11 +101,29 @@ test('dashboard and progress contain no fictional student metrics', async ({ pag
   expect(dashboardText).not.toMatch(/۷۰٪|۲\.۸|۵ ورځې|۹۰٪|۸۵٪|نمونې راپور|د نمونې نېټې/);
 });
 
-test('lesson screen clearly shows that verified lesson content is not published yet', async ({ page }) => {
-  await page.goto('/');
-  await page.locator('.bottomnav [data-open-screen="lessons"]').click();
-  await expect(page.locator('#lessons')).toHaveClass(/active/);
-  await expect(page.locator('#lessonsEmpty')).toContainText('اصلي درسي مواد لا نه دي خپاره شوي');
+test('Pre-A1 alphabet course displays all 26 letters and letter details', async ({ page }) => {
+ await page.goto('/');
+ await page.locator('.bottomnav [data-open-screen="lessons"]').click();
+ await expect(page.locator('#lessons')).toHaveClass(/active/);
+ await expect(page.locator('#alphabetGrid button')).toHaveCount(26);
+ await expect(page.locator('#letterPair')).toHaveText('A a');
+ await expect(page.locator('#letterExample')).toContainText('Apple');
+ await page.locator('#alphabetGrid button').nth(1).click();
+ await expect(page.locator('#letterPair')).toHaveText('B b');
+ await expect(page.locator('#letterExample')).toContainText('Ball');
+ await page.locator('#markLetterLearned').click();
+ await expect(page.locator('#alphabetProgressText')).toContainText('۱ له ۲۶');
+ await expect(page.locator('#alphabetSaveStatus')).toContainText('دایمي ثبت لپاره');
+});
+test('Pre-A1 alphabet course is translated into English', async ({ page }) => {
+ await page.goto('/');
+ await page.locator('#lang').click();
+ await page.locator('.bottomnav [data-open-screen="lessons"]').click();
+ await expect(page.locator('#lessonsHeading')).toHaveText('First English course: Start with the alphabet');
+ await expect(page.locator('#alphabetIntro')).toContainText('do not know the English alphabet');
+ await expect(page.locator('#letterNameLabel')).toHaveText('Letter name:');
+ await expect(page.locator('#letterSound')).toContainText('/æ/');
+ await expect(page.locator('#markLetterLearned')).toHaveText('I learned this letter');
 });
 
 test('sample three-question quiz has been completely removed', async ({ page }) => {
