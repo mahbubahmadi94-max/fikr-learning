@@ -78,7 +78,7 @@ window.fikrSetAlphabetProgress=letters=>{alphabetLearned=Array.isArray(letters)?
 let diagnosticSession=null,placementDone=false;
 function placementText(ps,en){return fikrLanguage==='en'?en:ps;}
 function updatePlacementLanguage(){
- const copy={heading:['د انګلیسي کچې تشخیصي ارزونه','Adaptive English learning diagnosis'],intro:['دا تطبیقي ارزونه ستا ځوابونو ته په کتو د ګرامر، لغتونو او لوستلو پوښتنې اسانه یا ستونزمنوي. پایله د زده‌کړې لپاره اټکلي ده، رسمي CEFR سند نه دی.','This adaptive screening adjusts grammar, vocabulary and reading questions based on your answers. It is an indicative learning placement, not a formal CEFR certificate.'],cta:['خپله انګلیسي کچه وارزوه','Check your English level'],ctaText:['تطبیقي پوښتنې · د مهارتونو جلا ارزونه · اټکلي کچه','Adaptive questions · skill-level estimates · indicative placement'],start:['تشخیص پیل کړه','Start diagnosis'],next:['بله پوښتنه','Next question'],retry:['بیا ارزونه','Retake diagnosis'],tag:['تطبیقي ارزونه','Adaptive assessment']};
+ const copy={heading:['د انګلیسي کچې ازموینه','English placement assessment'],intro:['دا تطبیقي ارزونه ستا ځوابونو ته په کتو د ګرامر، لغتونو او لوستلو پوښتنې اسانه یا ستونزمنوي. پایله د زده‌کړې لپاره اټکلي ده، رسمي CEFR سند نه دی.','This adaptive screening adjusts grammar, vocabulary and reading questions based on your answers. It is an indicative learning placement, not a formal CEFR certificate.'],cta:['خپله انګلیسي کچه وارزوه','Check your English level'],ctaText:['تطبیقي پوښتنې · د مهارتونو جلا ارزونه · اټکلي کچه','Adaptive questions · skill-level estimates · indicative placement'],start:['تشخیص پیل کړه','Start diagnosis'],next:['بله پوښتنه','Next question'],retry:['بیا ارزونه','Retake diagnosis'],tag:['تطبیقي ارزونه','Adaptive assessment']};
  document.getElementById('placementHeading').textContent=placementText(...copy.heading);
  document.getElementById('placementIntro').textContent=placementText(...copy.intro);
  document.getElementById('placementCtaTitle').textContent=placementText(...copy.cta);
@@ -104,7 +104,7 @@ function renderPlacementQuestion(){
  if(!item)return;
  document.getElementById('placementQuestion').textContent=en?item.q.q:item.q.ps;
  const n=diagnosticSession.answers.length+1;
- document.getElementById('placementStep').textContent=en?'Adaptive question '+n+' · up to 12':'تطبيقي پوښتنه '+n+' · تر ۱۲ پورې';
+ document.getElementById('placementStep').textContent=en?'Question '+n+' of 12':'پوښتنه '+n+' له ۱۲';
  document.getElementById('placementScore').textContent=en?'Answered: '+diagnosticSession.answers.length:'ځوابونه: '+diagnosticSession.answers.length;
  document.getElementById('placementProgress').style.width=(diagnosticSession.answers.length/12*100)+'%';
  const wrap=document.getElementById('placementAnswers');wrap.innerHTML='';
