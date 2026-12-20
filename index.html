@@ -33,7 +33,7 @@
 <section class="screen" id="more"><article class="panel"><h2>نورې برخې</h2><div class="subject"><span class="subjectico">👤</span><div><b>شخصي پروفایل</b><small>د نمونې حساب · لا فعال نه دی</small></div></div><div class="subject"><span class="subjectico">🔔</span><div><b>خبرتیاوې</b><small>د خبرتیاوو اصلي سیستم به وروسته جوړ شي</small></div></div><div class="subject"><span class="subjectico">🌐</span><div><b>ژبه</b><small>پښتو · د ژبې بدلول په راتلونکي پړاو کې</small></div></div></article></section>
 </main>
 <nav class="bottomnav"><button class="active" data-screen="home" data-open-screen="home"><span>⌂</span>کور</button><button data-screen="lessons" data-open-screen="lessons"><span>▤</span>زما درسونه</button><button data-screen="exams" data-open-screen="exams"><span>☑</span>ازموینې</button><button data-screen="progress" data-open-screen="progress"><span>↗</span>پرمختګ</button><button data-screen="more" data-open-screen="more"><span>•••</span>نور</button></nav>
-<p class="notice">فکر · له پوهې تر عمله · د زده‌کوونکي ډشبورډ د نمونې نسخه</p>
+
 </div>
 <script>
 function openScreen(id){const target=document.getElementById(id);if(!target||!target.classList.contains('screen'))return false;document.querySelectorAll('.screen').forEach(x=>x.classList.toggle('active',x===target));document.querySelectorAll('.bottomnav button').forEach(x=>x.classList.toggle('active',x.dataset.screen===id));try{window.scrollTo({top:0,behavior:'smooth'});}catch(error){window.scrollTo(0,0);}return true;}
@@ -118,7 +118,12 @@ const fikrTranslations={
   '.date':['یکشنبه · د نمونې نېټه: ۲۰ ډسمبر ۲۰۲۶'],
   '.welcome h1':['ښه راغلې، احمدالله! 👋'],
   '.welcome p':['هره ورځ لږ پرمختګ، سبا لویه لاسته راوړنه ده. راځه زده‌کړه پیل کړو.'],
-  '.stat span:not(.ico)':['د انګلیسي پرمختګ','د دې اوونۍ ساعتونه','پرله‌پسې زده‌کړه','ترلاسه شوې نښانې','د انګلیسي پرمختګ','ښه زده شوي درسونه'],
+  '.stats > .stat:nth-child(1) span:not(.ico)':['د انګلیسي پرمختګ'],
+  '.stats > .stat:nth-child(2) span:not(.ico)':['د دې اوونۍ ساعتونه'],
+  '.stats > .stat:nth-child(3) span:not(.ico)':['پرله‌پسې زده‌کړه'],
+  '.stats > .stat:nth-child(4) span:not(.ico)':['ترلاسه شوې نښانې'],
+  '#progress .stat:nth-child(1) span':['د انګلیسي پرمختګ'],
+  '#progress .stat:nth-child(2) span':['ښه زده شوي درسونه'],
   '#home .panel h2':['د نن ورځې درس','د زده‌کړې وخت','وروستۍ ازموینې','زما مضمونونه','هغه برخې چې تمرین غواړي','د نن ورځې موخه'],
   '#home .panel .tag':['انګلیسي · اتم درس','انګلیسي · اتم درس','۵۰٪'],
   '.lesson h3':['ورځنۍ خبرې اترې'],'.lesson p':['په ورځنیو خبرو کې د پوښتنو او ځوابونو تمرین.'],
@@ -156,7 +161,12 @@ const fikrTranslations={
   '.date':['Sunday · Sample date: 20 December 2026'],
   '.welcome h1':['Welcome, Ahmadullah! 👋'],
   '.welcome p':['Small progress every day leads to big achievements. Let’s start learning.'],
-  '.stat span:not(.ico)':['English progress','Hours this week','Learning streak','Badges earned','English progress','Lessons mastered'],
+  '.stats > .stat:nth-child(1) span:not(.ico)':['English progress'],
+  '.stats > .stat:nth-child(2) span:not(.ico)':['Hours this week'],
+  '.stats > .stat:nth-child(3) span:not(.ico)':['Learning streak'],
+  '.stats > .stat:nth-child(4) span:not(.ico)':['Badges earned'],
+  '#progress .stat:nth-child(1) span':['English progress'],
+  '#progress .stat:nth-child(2) span':['Lessons mastered'],
   '#home .panel h2':['Today’s lesson','Study time','Recent tests','My subjects','Topics to practise','Daily goal'],
   '#home .panel .tag':['English · Lesson 8','English · Lesson 8','50%'],
   '.lesson h3':['Daily conversations'],'.lesson p':['Practise asking and answering questions in everyday conversations.'],
