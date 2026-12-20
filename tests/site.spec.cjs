@@ -2,7 +2,7 @@ const { test, expect } = require('@playwright/test');
 
 test('navigation buttons switch all five screens', async ({ page }) => {
   await page.goto('/');
-  for (const id of ['lessons','exams','progress','more','home']) {
+  for (const id of ['lessons','placement','progress','more','home']) {
     await page.locator('[data-open-screen="'+id+'"]').last().click();
     await expect(page.locator('#'+id)).toHaveClass(/active/);
     await expect(page.locator('.bottomnav [data-screen="'+id+'"]')).toHaveClass(/active/);
@@ -65,33 +65,29 @@ test('lesson screen clearly shows that verified lesson content is not published 
   await expect(page.locator('#lessonsEmpty')).toContainText('اصلي درسي مواد لا نه دي خپاره شوي');
 });
 
-test('quiz completes three questions and retry starts only on request', async ({ page }) => {
+test('sample three-question quiz has been completely removed', async ({ page }) => {
   await page.goto('/');
-  await page.locator('#lang').click();
-  await page.locator('.bottomnav [data-open-screen="exams"]').click();
-  await page.locator('#answers button').nth(1).click();
-  await page.locator('#next').click();
-  await page.locator('#answers button').nth(1).click();
-  await page.locator('#next').click();
-  await page.locator('#answers button').nth(0).click();
-  await expect(page.locator('#again')).toBeVisible();
-  await expect(page.locator('#quiz-score')).toHaveText('Score: 3');
-  await expect(page.locator('#quiz-step')).toHaveText('Question 3 of 3');
-  await page.waitForTimeout(500);
-  await expect(page.locator('#quiz-step')).toHaveText('Question 3 of 3');
-  await page.locator('#again').click();
-  await expect(page.locator('#quiz-step')).toHaveText('Question 1 of 3');
-  await expect(page.locator('#quiz-score')).toHaveText('Score: 0');
+  await expect(page.locator('#exams')).toHaveCount(0);
+  await expect(page.locator('#quiz-step')).toHaveCount(0);
+  await expect(page.locator('#quiz-score')).toHaveCount(0);
+  await expect(page.locator('#answers')).toHaveCount(0);
+  await expect(page.locator('.bottomnav [data-screen="exams"]')).toHaveCount(0);
+  await expect(page.locator('.bottomnav [data-screen="placement"]')).toContainText('د کچې ازموینه');
+  await page.locator('.bottomnav [data-open-screen="placement"]').click();
+  await expect(page.locator('#placement')).toHaveClass(/active/);
 });
 
-test('quiz prompt and answers translate when language changes mid-question', async ({ page }) => {
+test('personal learning plan CTA is translated into English', async ({ page }) => {
   await page.goto('/');
-  await page.locator('.bottomnav [data-open-screen="exams"]').click();
   await page.locator('#lang').click();
-  await expect(page.locator('#q')).toHaveText('Choose the correct sentence:');
+  await expect(page.locator('#planCtaTitle')).toHaveText('My personal learning plan');
+  await expect(page.locator('#planCtaText')).toContainText('seven-day plan');
+  await expect(page.locator('#openPlan')).toHaveText('View my plan');
+  await page.locator('#openPlan').click();
+  await expect(page.locator('#planHeading')).toHaveText('My personalised learning plan');
   await page.locator('#lang').click();
-  await expect(page.locator('#q')).toHaveText('سمه جمله وټاکه:');
-  await expect(page.locator('#quiz-score')).toContainText('نمرې');
+  await expect(page.locator('#planCtaTitle')).toHaveText('زما شخصي زده‌کړیز پلان');
+  await expect(page.locator('#openPlan')).toHaveText('پلان وګوره');
 });
 
 test('placement assessment presents 12 questions, requires an answer, and calculates the level', async ({ page }) => {
