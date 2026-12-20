@@ -25,88 +25,15 @@
 <section class="screen" id="placement"><article class="panel"><div class="panelhead"><h2 id="placementHeading">د انګلیسي کچې ازموینه</h2><span class="tag" id="placementTag">۱۲ پوښتنې</span></div><p class="sub" id="placementIntro">هره پوښتنه په دقت ولوله او تر ټولو سم ځواب وټاکه. د پایلې لپاره باید ټولو پوښتنو ته ځواب ورکړې.</p><div class="placement-meta"><span id="placementStep">پوښتنه ۱ له ۱۲</span><b id="placementScore">ځوابونه: ۰</b></div><div class="progressline"><i id="placementProgress" style="width:8.33%"></i></div><h3 id="placementQuestion" aria-live="polite"></h3><div id="placementAnswers"></div><p class="feedback" id="placementFeedback" role="status" aria-live="polite"></p><button class="primary" id="placementNext" type="button" disabled>بله پوښتنه</button><div id="placementOutcome" class="hidden"><div class="placement-result"><h3 id="placementLevel"></h3><p id="placementSummary"></p><p id="placementBreakdown"></p></div><p id="placementSaveStatus" class="feedback" role="status"></p><button class="primary" id="placementRetry" type="button">بیا ازموینه</button></div></article></section>
 <section class="screen" id="learningPlan"><article class="panel"><div class="panelhead"><h2 id="planHeading">زما شخصي زده‌کړیز پلان</h2><span class="tag" id="planLevel">B1</span></div><p class="sub" id="planIntro">دا پلان ستا د کچې او د ازموینې د مهارتونو د پایلو له مخې جوړېږي.</p><div id="planStatus" class="feedback" role="status" aria-live="polite">د پلان د جوړولو لپاره خپل حساب ته ننوزه.</div><button class="primary" id="generatePlan" type="button">زما اووه ورځنی پلان جوړ کړه</button><div id="planSummary" class="placement-result hidden"></div><div id="planDays"></div></article></section>
 <section class="screen" id="lessons"><article class="panel"><div class="panelhead"><h2 id="lessonsHeading">زما درسونه</h2><span class="tag" id="lessonsStatus">چمتو کېږي</span></div><p class="sub" id="lessonsEmpty">اصلي درسي مواد لا نه دي خپاره شوي. کله چې د درسونو تایید شوې منځپانګه چمتو شي، دلته به ښکاره شي.</p></article></section>
-<section class="screen" id="exams"><article class="panel"><div class="panelhead"><h2>د ازموینو برخه</h2><span class="tag">درې پوښتنې · تمریني نمونه</span></div><p class="sub">دا لنډه تمریني ازموینه ده؛ د زده‌کوونکي رسمي کچه نه ټاکي.</p><div class="progressmeta"><span id="quiz-step">پوښتنه ۱ له ۳</span><b id="quiz-score">نمرې: ۰</b></div><div class="progressline"><i id="quiz-progress" style="width:33.333%"></i></div><h3 id="q" aria-live="polite">Choose the correct sentence:</h3><div id="answers"></div><div id="result" class="feedback" role="status" aria-live="polite"></div><button class="primary hidden" id="next" type="button" >بله پوښتنه</button><button class="primary hidden" id="again" type="button">بیا پیل کړه</button></article></section>
+
 <section class="screen" id="progress"><article class="panel"><h2 id="progressHeading">زما پرمختګ</h2><p class="sub" id="progressIntro">یوازې ثبت شوې پایلې به دلته ښکاره شي.</p><div id="progressAssessment" class="placement-result"><p id="progressAssessmentText">تر اوسه د کچې ازموینه نه ده ثبت شوې.</p></div><p class="sub" id="progressActivityEmpty">د درسونو او تمرینونو د فعالیت ثبت به په راتلونکو پړاوونو کې ورزیات شي.</p></article></section>
 <section class="screen" id="more"><article class="panel"><h2 id="moreHeading">نورې برخې</h2><div class="subject"><span class="subjectico">👤</span><div><b id="moreProfileTitle">شخصي پروفایل</b><small id="moreProfileText">ستا د حساب معلومات د پروفایل په برخه کې خوندي دي.</small></div></div><div class="subject"><span class="subjectico">🔔</span><div><b id="moreNotificationsTitle">خبرتیاوې</b><small id="moreNotificationsText">د خبرتیاوو سیستم لا نه دی فعال شوی.</small></div></div><div class="subject"><span class="subjectico">🌐</span><div><b id="moreLanguageTitle">ژبه</b><small id="moreLanguageText">د ژبې د بدلولو تڼۍ له پاسه کار واخله.</small></div></div></article></section>
 </main>
-<nav class="bottomnav"><button class="active" data-screen="home" data-open-screen="home"><span>⌂</span>کور</button><button data-screen="lessons" data-open-screen="lessons"><span>▤</span>زما درسونه</button><button data-screen="exams" data-open-screen="exams"><span>☑</span>ازموینې</button><button data-screen="progress" data-open-screen="progress"><span>↗</span>پرمختګ</button><button data-screen="more" data-open-screen="more"><span>•••</span>نور</button></nav>
+<nav class="bottomnav"><button class="active" data-screen="home" data-open-screen="home"><span>⌂</span>کور</button><button data-screen="lessons" data-open-screen="lessons"><span>▤</span>زما درسونه</button><button data-screen="placement" data-open-screen="placement"><span>☑</span>د کچې ازموینه</button><button data-screen="progress" data-open-screen="progress"><span>↗</span>پرمختګ</button><button data-screen="more" data-open-screen="more"><span>•••</span>نور</button></nav>
 
 </div>
 <script>
 function openScreen(id){const target=document.getElementById(id);if(!target||!target.classList.contains('screen'))return false;document.querySelectorAll('.screen').forEach(x=>x.classList.toggle('active',x===target));document.querySelectorAll('.bottomnav button').forEach(x=>x.classList.toggle('active',x.dataset.screen===id));try{window.scrollTo({top:0,behavior:'smooth'});}catch(error){window.scrollTo(0,0);}return true;}
-const quizQuestions=[
-{question:'Choose the correct sentence:',questionPs:'سمه جمله وټاکه:',answers:['She are a student.','She is a student.','She am a student.'],answersPs:['She are a student.','She is a student.','She am a student.'],correct:1,explanation:'له She سره is کاروو: She is a student.',explanationEn:'We use “is” with “she”: She is a student.'},
-{question:'What is the past form of “go”?',questionPs:'د go تېر وخت کوم دی؟',answers:['goed','went','going'],answersPs:['goed','went','going'],correct:1,explanation:'د go تېر وخت went دی.',explanationEn:'The past form of “go” is “went”.'},
-{question:'Choose the correct word: “I ___ English every day.”',questionPs:'سمه کلمه وټاکه: “I ___ English every day.”',answers:['study','studies','studying'],answersPs:['study','studies','studying'],correct:0,explanation:'له I سره د اوسني ساده وخت فعل study کاروو.',explanationEn:'With “I”, use the base verb “study” in the present simple.'}
-];
-let questionIndex=0,quizScore=0,questionAnswered=false,quizFinished=false,lastSelectedIndex=null;
-function localizePageDigits(language=fikrLanguage){
- const westernDigits='0123456789',easternDigits='۰۱۲۳۴۵۶۷۸۹';
- const digitSource=language==='en'?easternDigits:westernDigits;
- const digitTarget=language==='en'?westernDigits:easternDigits;
- const digitTable=Object.fromEntries([...digitSource].map((digit,index)=>[digit,digitTarget[index]]));
- const textWalker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
- let textNode;
- while((textNode=textWalker.nextNode()))textNode.nodeValue=[...textNode.nodeValue].map(character=>digitTable[character]||character).join('').replace(/[٪%]/g,language==='en'?'%':'٪');
-}
-function renderQuestion(){
- const item=quizQuestions[questionIndex];
- document.getElementById('q').textContent=fikrLanguage==='en'?item.question:item.questionPs;
- document.getElementById('quiz-step').textContent=fikrLanguage==='en'?'Question '+(questionIndex+1)+' of '+quizQuestions.length:'پوښتنه '+(questionIndex+1)+' له '+quizQuestions.length;
- document.getElementById('quiz-score').textContent=(fikrLanguage==='en'?'Score: ':'نمرې: ')+quizScore;
- document.getElementById('quiz-progress').style.width=((questionIndex+1)/quizQuestions.length*100)+'%';
- document.getElementById('result').textContent='';
- document.getElementById('next').classList.add('hidden');
- document.getElementById('again').classList.add('hidden');
- document.getElementById('answers').innerHTML='';
- item.answers.forEach((answerText,index)=>{
-  const button=document.createElement('button');
-  button.type='button';button.className='question';button.textContent=(fikrLanguage==='en'?item.answers:item.answersPs)[index];button.style.textAlign=fikrLanguage==='ps'?'right':'left';
-  button.addEventListener('click',()=>answer(index));
-  document.getElementById('answers').appendChild(button);
- });
- localizePageDigits();
- questionAnswered=false;
- lastSelectedIndex=null;
-}
-function answer(selectedIndex){
- if(questionAnswered||quizFinished)return;
- questionAnswered=true;
- lastSelectedIndex=selectedIndex;
- const item=quizQuestions[questionIndex];
- if(selectedIndex===item.correct)quizScore++;
- document.querySelectorAll('#answers button').forEach((button,index)=>{
-  button.disabled=true;
-  if(index===item.correct)button.style.borderColor='#20a879';
-  if(index===selectedIndex&&index!==item.correct)button.style.borderColor='#d65b5b';
- });
- document.getElementById('quiz-score').textContent=(fikrLanguage==='en'?'Score: ':'نمرې: ')+quizScore;
- document.getElementById('result').textContent=(fikrLanguage==='en'?(selectedIndex===item.correct?'Correct! ':'Not quite. ')+(item.explanationEn||item.explanation):(selectedIndex===item.correct?'آفرین! سم ځواب دی. ':'سم ځواب نه دی. ')+item.explanation);
- const next=document.getElementById('next');
- if(questionIndex<quizQuestions.length-1){next.textContent=fikrLanguage==='en'?'Next question':'بله پوښتنه';next.classList.remove('hidden');}
- else{quizFinished=true;next.classList.add('hidden');document.getElementById('result').textContent+=fikrLanguage==='en'?' Quiz complete. Final score: '+quizScore+' out of '+quizQuestions.length+'. Press Try again to restart.':' ازموینه بشپړه شوه. وروستۍ پایله: له '+quizQuestions.length+' څخه '+quizScore+' سم ځوابونه. د بیا پیل لپاره لاندې تڼۍ کېکاږه.';document.getElementById('again').classList.remove('hidden');}
- localizePageDigits();
-}
-function nextQuestion(){if(!questionAnswered||quizFinished||questionIndex>=quizQuestions.length-1)return;questionIndex++;renderQuestion();}
-function resetQuiz(){if(!quizFinished)return;quizFinished=false;questionIndex=0;quizScore=0;renderQuestion();}
-document.getElementById("again").addEventListener("click",resetQuiz);
-
-function updateQuizLanguage(){
- const step=document.getElementById('quiz-step'),score=document.getElementById('quiz-score');
- if(!step||!score)return;
- step.textContent=fikrLanguage==='en'?'Question '+(questionIndex+1)+' of '+quizQuestions.length:'پوښتنه '+(questionIndex+1)+' له '+quizQuestions.length;
- score.textContent=(fikrLanguage==='en'?'Score: ':'نمرې: ')+quizScore;
- document.getElementById('q').textContent=fikrLanguage==='en'?quizQuestions[questionIndex].question:quizQuestions[questionIndex].questionPs;
- document.querySelectorAll('#answers .question').forEach((button,index)=>{button.textContent=(fikrLanguage==='en'?quizQuestions[questionIndex].answers:quizQuestions[questionIndex].answersPs)[index];button.style.textAlign=fikrLanguage==='ps'?'right':'left';});
- document.getElementById('next').textContent=fikrLanguage==='en'?'Next question':'بله پوښتنه';
- document.getElementById('again').textContent=fikrLanguage==='en'?'Try again':'بیا پیل کړه';
- if(questionAnswered&&lastSelectedIndex!==null){
-  const item=quizQuestions[questionIndex];
-  document.getElementById('result').textContent=(fikrLanguage==='en'?(lastSelectedIndex===item.correct?'Correct! ':'Not quite. ')+(item.explanationEn||item.explanation):(lastSelectedIndex===item.correct?'آفرین! سم ځواب دی. ':'سم ځواب نه دی. ')+item.explanation);
-  if(quizFinished)document.getElementById('result').textContent+=fikrLanguage==='en'?' Quiz complete. Final score: '+quizScore+' out of '+quizQuestions.length+'. Press Try again to restart.':' ازموینه بشپړه شوه. وروستۍ پایله: له '+quizQuestions.length+' څخه '+quizScore+' سم ځوابونه. د بیا پیل لپاره لاندې تڼۍ کېکاږه.';
- }
-}
-
 const placementQuestions=[
  {skill:'grammar',q:'Choose the correct sentence.',ps:'سمه جمله وټاکه.',a:['He go to school every day.','He goes to school every day.','He going to school every day.'],ap:['He go to school every day.','He goes to school every day.','He going to school every day.'],correct:1},
  {skill:'vocabulary',q:'What does “rapid” mean?',ps:'د “rapid” کلمه څه معنا لري؟',a:['Fast','Quiet','Expensive'],ap:['چټک','غلی','ګران بیه'],correct:0},
@@ -177,36 +104,32 @@ const fikrTranslations={
   '.brand':['<span class="mark">ف</span><span>فکر<small>زده‌کړه · تمرین · وده</small></span>'],
   '#studentOverviewTitle':['زما د زده‌کوونکي معلومات'],'#studentOverviewStatus':['حساب'],
   '#planCtaTitle':['زما شخصي زده‌کړیز پلان'],'#planCtaText':['د خپلې ازموینې د پایلو له مخې اووه ورځنی پلان جوړ کړه.'],'#openPlan':['پلان وګوره'],
+  '#planCtaTitle':['زما شخصي زده‌کړیز پلان'],'#planCtaText':['د خپلې ازموینې د پایلو له مخې اووه ورځنی پلان جوړ کړه.'],'#openPlan':['پلان وګوره'],
   '#placementCtaTitle':['د انګلیسي کچه معلومه کړه'],'#placementCtaText':['۱۲ پوښتنې · شاوخوا ۸ دقیقې · شخصي پایله'],'#placementStart':['ازموینه پیل کړه'],
   '#gradeCaption':['ټولګی / تعلیمي درجه'],'#schoolCaption':['ښوونځی'],'#locationCaption':['ولایت او ښار'],'#languageCaption':['د زده‌کړې ژبه'],
   '#activityTitle':['د زده‌کړې فعالیت'],'#activityTag':['تر اوسه معلومات نشته'],'#activityEmpty':['کله چې درسونه او تمرینونه بشپړ کړې، ستا واقعي پایلې به دلته ښکاره شي. تر اوسه هېڅ جعلي شمېرې نه ښودل کېږي.'],
   '#lessonsHeading':['زما درسونه'],'#lessonsStatus':['چمتو کېږي'],'#lessonsEmpty':['اصلي درسي مواد لا نه دي خپاره شوي. کله چې د درسونو تایید شوې منځپانګه چمتو شي، دلته به ښکاره شي.'],
   '#progressHeading':['زما پرمختګ'],'#progressIntro':['یوازې ثبت شوې پایلې به دلته ښکاره شي.'],'#progressActivityEmpty':['د درسونو او تمرینونو د فعالیت ثبت به په راتلونکو پړاوونو کې ورزیات شي.'],
-  '#exams h2':['د تمرین ازموینه'],'#exams .tag':['درې پوښتنې · تمریني تمرین'],
-  '#exams > .panel > .sub':['دا لنډ تمرین دی؛ د زده‌کوونکي رسمي کچه نه ټاکي.'],
-  '#next':['بله پوښتنه'],'#again':['بیا پیل کړه'],
   '#more h2':['نورې برخې'],
   '#more .subject b':['شخصي پروفایل','خبرتیاوې','ژبه'],
   '#more .subject small':['ستا د حساب معلومات د پروفایل په برخه کې خوندي دي.','د خبرتیاوو سیستم لا نه دی فعال شوی.','د ژبې د بدلولو تڼۍ له پاسه کار واخله.'],
-  '.bottomnav button':['<span>⌂</span>کور','<span>▤</span>زما درسونه','<span>☑</span>ازموینې','<span>↗</span>پرمختګ','<span>•••</span>نور']
+  '.bottomnav button':['<span>⌂</span>کور','<span>▤</span>زما درسونه','<span>☑</span>د کچې ازموینه','<span>↗</span>پرمختګ','<span>•••</span>نور']
  },
  en:{
   '.accountbtn':['Sign in / Register'],
   '.brand':['<span class="mark">F</span><span>Fikr<small>LEARN · PRACTICE · GROW</small></span>'],
   '#studentOverviewTitle':['My student information'],'#studentOverviewStatus':['Account'],
+  '#planCtaTitle':['My personal learning plan'],'#planCtaText':['Build a seven-day plan based on your assessment results.'],'#openPlan':['View my plan'],
   '#planCtaTitle':['My personal learning plan'],'#planCtaText':['Build a seven-day plan based on your assessment results.'],'#openPlan':['View plan'],
   '#placementCtaTitle':['Check your English level'],'#placementCtaText':['12 questions · About 8 minutes · Personal result'],'#placementStart':['Start assessment'],
   '#gradeCaption':['Grade / education level'],'#schoolCaption':['School'],'#locationCaption':['Province and city'],'#languageCaption':['Learning language'],
   '#activityTitle':['Learning activity'],'#activityTag':['No activity yet'],'#activityEmpty':['Your real results will appear here after you complete lessons and practice. No fictional figures are shown.'],
   '#lessonsHeading':['My lessons'],'#lessonsStatus':['In preparation'],'#lessonsEmpty':['The real lesson materials have not been published yet. They will appear here when verified content is ready.'],
   '#progressHeading':['My progress'],'#progressIntro':['Only saved results will appear here.'],'#progressActivityEmpty':['Tracking for lesson and practice activity will be added in a later phase.'],
-  '#exams h2':['Practice quiz'],'#exams .tag':['3-question practice'],
-  '#exams > .panel > .sub':['This short practice quiz does not determine a student’s official level.'],
-  '#next':['Next question'],'#again':['Try again'],
   '#more h2':['More'],
   '#more .subject b':['Profile','Notifications','Language'],
   '#more .subject small':['Your account information is saved in your profile.','Notifications are not active yet.','Use the language button above to switch.'],
-  '.bottomnav button':['<span>⌂</span>Home','<span>▤</span>My lessons','<span>☑</span>Practice','<span>↗</span>Progress','<span>•••</span>More']
+  '.bottomnav button':['<span>⌂</span>Home','<span>▤</span>My lessons','<span>☑</span>Placement','<span>↗</span>Progress','<span>•••</span>More']
  }
 };
 
@@ -229,7 +152,6 @@ function applyFikrLanguage(language){
  const langButton=document.getElementById('lang');
  langButton.textContent=language==='ps'?'English':'Pashto';
  langButton.setAttribute('aria-label',language==='ps'?'ژبه انګلیسي ته واړوئ':'Switch interface to Pashto');
- updateQuizLanguage();
   updatePlacementLanguage();
  localizePageDigits(language);
  try{localStorage.setItem('fikr-language',language);}catch(error){}
@@ -238,8 +160,7 @@ function applyFikrLanguage(language){
 let fikrLanguage='ps';
 try{const savedLanguage=localStorage.getItem('fikr-language');if(savedLanguage==='ps'||savedLanguage==='en')fikrLanguage=savedLanguage;}catch(error){}
 applyFikrLanguage(fikrLanguage);
-renderQuestion();
-document.getElementById('next').addEventListener('click',nextQuestion);
+
 document.addEventListener('click',(event)=>{const screenButton=event.target.closest('[data-open-screen]');if(screenButton){openScreen(screenButton.dataset.openScreen);return;}});
 document.getElementById('lang').addEventListener('click',()=>{
  fikrLanguage=fikrLanguage==='ps'?'en':'ps';
@@ -346,16 +267,17 @@ document.getElementById("openPlan").addEventListener("click",()=>{openScreen("le
 document.getElementById("generatePlan").addEventListener("click",createLearningPlan);
 async function syncStudentProfile(user){
  if(!user)return;
- await setDoc(doc(db,"users",user.uid),{
+ const profileRef=doc(db,"users",user.uid);
+ const snap=await getDoc(profileRef);
+ studentProfile=snap.exists()?snap.data():{};
+ renderStudentProfile();
+ await setDoc(profileRef,{
   uid:user.uid,
   displayName:user.displayName||"",
   email:user.email||"",
   lastLoginAt:serverTimestamp(),
   updatedAt:serverTimestamp()
  },{merge:true});
- const snap=await getDoc(doc(db,"users",user.uid));
- studentProfile=snap.exists()?snap.data():{};
- renderStudentProfile();
 }
 function english(){return document.documentElement.lang==="en";}
 function labels(){
@@ -420,7 +342,9 @@ form.addEventListener("submit",async e=>{
     grade,school,location,preferredLanguage,
     profileCompleted:true,createdAt:serverTimestamp(),updatedAt:serverTimestamp(),lastLoginAt:serverTimestamp()
    },{merge:true});
-   currentUser=result.user; labels();
+   currentUser=result.user;
+   studentProfile={uid:result.user.uid,displayName:name,email:result.user.email||email,grade,school,location,preferredLanguage,profileCompleted:true};
+   renderStudentProfile();labels();
   }else await signInWithEmailAndPassword(auth,email,password);
   $("authPassword").value="";
  }catch(error){$("authError").textContent=error.message?.startsWith("Please")||error.message?.startsWith("مهرباني")?error.message:errorText(error);}
@@ -440,8 +364,13 @@ onAuthStateChanged(auth,async user=>{
   $("accountBtn").textContent=en?"My account":"زما حساب";
   try{await syncStudentProfile(user);await loadLearningPlan(user);}
   catch(error){
-   console.error("Fikr Firestore profile sync failed:",error);
-   $("authError").textContent=en?"Your account is signed in, but profile data could not be saved. Check Firestore rules and connection.":"حساب ته ننوتلی یې، خو د پروفایل معلومات ثبت نه شول. د Firestore امنیتي اصول او انټرنېټ وګوره.";
+   console.error("Fikr Firestore profile load failed:",error);
+   $("studentOverviewStatus").textContent=en?"Profile could not be loaded":"د پروفایل معلومات ونه لوستل شول";
+   $("dashboardGrade").textContent=en?"Load error":"د لوستلو ستونزه";
+   $("dashboardSchool").textContent=en?"Load error":"د لوستلو ستونزه";
+   $("dashboardLocation").textContent=en?"Load error":"د لوستلو ستونزه";
+   $("dashboardLanguage").textContent=en?"Load error":"د لوستلو ستونزه";
+   $("authError").textContent=en?"Signed in, but student profile could not be loaded. Check Firestore read permissions and connection.":"حساب ته ننوتلی یې، خو د زده‌کوونکي معلومات ونه لوستل شول. د Firestore د لوستلو اجازه او انټرنېټ وګوره.";
   }
  }else{
   studentProfile=null;
