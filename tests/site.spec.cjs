@@ -81,7 +81,7 @@ test('language button switches real-data dashboard labels and persists choice', 
   await expect(page.locator('#studentOverviewTitle')).toHaveText('My student information');
   await expect(page.locator('#gradeCaption')).toHaveText('Grade / education level');
   await expect(page.locator('#activityTitle')).toHaveText('Learning activity');
-  await expect(page.locator('#lessonsHeading')).toHaveText('First English course: Start with the alphabet');
+  await expect(page.locator('#lessonsHeading')).toHaveText('Your English course');
   await expect(page.locator('#progressHeading')).toHaveText('My progress');
   await expect(page.locator('.stats')).toHaveCount(0);
   await expect(page.locator('.chart')).toHaveCount(0);
@@ -99,7 +99,7 @@ test('language button switches real-data dashboard labels and persists choice', 
   await expect(page.locator('#studentOverviewTitle')).toHaveText('زما د زده‌کوونکي معلومات');
   await expect(page.locator('#gradeCaption')).toHaveText('ټولګی / تعلیمي درجه');
   await expect(page.locator('#activityTitle')).toHaveText('د زده‌کړې فعالیت');
-  await expect(page.locator('#lessonsHeading')).toHaveText('د انګلیسي لومړی کورس: له الفبا څخه');
+  await expect(page.locator('#lessonsHeading')).toHaveText('ستا د انګلیسي کورس');
   await expect(page.locator('#progressHeading')).toHaveText('زما پرمختګ');
   await expect(page.locator('.stats')).toHaveCount(0);
   await expect(page.locator('.chart')).toHaveCount(0);
@@ -148,6 +148,9 @@ test('signed-in student profile fields load from Firestore and render on dashboa
   await expect(page.locator('#dashboardLanguage')).toHaveText('English');
   await expect(page.locator('#studentOverviewStatus')).toHaveText('حساب فعال دی');
   await expect(page.locator('#progressAssessmentText')).toContainText('B1');
+  await expect(page.locator('#alphabetCourse')).toBeHidden();
+  await expect(page.locator('#courseGate')).toBeVisible();
+  await expect(page.locator('#courseGate')).toContainText('B1');
   expect(pageErrors).toEqual([]);
 });
 
@@ -164,7 +167,9 @@ test('dashboard and progress contain no fictional student metrics', async ({ pag
 });
 
 test('Pre-A1 alphabet course displays all 26 letters and letter details', async ({ page }) => {
+ await page.route('https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js', async route => route.fulfill({status:200,contentType:'application/javascript',body:`const profile={uid:'test-student-uid',displayName:'Test Student',email:'student@example.com',preferredLanguage:'ps',placementAssessment:{level:'Pre-A1',score:1,total:12,skills:{grammar:{correct:1,total:4},vocabulary:{correct:0,total:4},reading:{correct:0,total:4}}}};export function getFirestore(){return {};}export function doc(db,...parts){return {path:parts.join('/')};}export async function getDoc(){return {exists:()=>true,data:()=>profile};}export async function setDoc(){}export function serverTimestamp(){return null;}`}));
  await page.goto('/');
+ await expect(page.locator('#alphabetCourse')).toBeVisible();
  await page.locator('.bottomnav [data-open-screen="lessons"]').click();
  await expect(page.locator('#lessons')).toHaveClass(/active/);
  await expect(page.locator('#alphabetGrid button')).toHaveCount(26);
@@ -178,10 +183,12 @@ test('Pre-A1 alphabet course displays all 26 letters and letter details', async 
  await expect(page.locator('#alphabetSaveStatus')).toContainText('پرمختګ دې خوندي شو');
 });
 test('Pre-A1 alphabet course is translated into English', async ({ page }) => {
+ await page.route('https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js', async route => route.fulfill({status:200,contentType:'application/javascript',body:`const profile={uid:'test-student-uid',displayName:'Test Student',email:'student@example.com',preferredLanguage:'en',placementAssessment:{level:'Pre-A1',score:1,total:12,skills:{grammar:{correct:1,total:4},vocabulary:{correct:0,total:4},reading:{correct:0,total:4}}}};export function getFirestore(){return {};}export function doc(db,...parts){return {path:parts.join('/')};}export async function getDoc(){return {exists:()=>true,data:()=>profile};}export async function setDoc(){}export function serverTimestamp(){return null;}`}));
  await page.goto('/');
+ await expect(page.locator('#alphabetCourse')).toBeVisible();
  await page.locator('#lang').click();
  await page.locator('.bottomnav [data-open-screen="lessons"]').click();
- await expect(page.locator('#lessonsHeading')).toHaveText('First English course: Start with the alphabet');
+ await expect(page.locator('#lessonsHeading')).toHaveText('Pre-A1 English course: Alphabet');
  await expect(page.locator('#alphabetIntro')).toContainText('do not know the English alphabet');
  await expect(page.locator('#letterNameLabel')).toHaveText('Letter name:');
  await expect(page.locator('#letterSound')).toContainText('/æ/');
@@ -264,12 +271,13 @@ test('personalized learning plan is available and requires a signed-in saved ass
 });
 
 
-test('main interface starts without uncaught JavaScript errors and renders alphabet', async ({ page }) => {
+test('main interface starts without uncaught JavaScript errors and gates lessons until placement', async ({ page }) => {
   const pageErrors = [];
   page.on('pageerror', error => pageErrors.push(error.message));
   await page.goto('/');
-  await expect(page.locator('#alphabetGrid button')).toHaveCount(26);
-  await expect(page.locator('#letterPair')).toHaveText('A a');
+  await expect(page.locator('#alphabetCourse')).toBeHidden();
+  await expect(page.locator('#courseGate')).toBeVisible();
+  await expect(page.locator('#courseGate')).toContainText('Complete the English placement assessment first');
   expect(pageErrors).toEqual([]);
 });
 
