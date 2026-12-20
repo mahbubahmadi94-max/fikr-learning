@@ -1,67 +1,85 @@
 (function(){
 "use strict";
-let selected=0,passed=false;
+let selected=0,student={},completed=[];
 const $=id=>document.getElementById(id);
 const en=()=>document.documentElement.lang==="en";
 const copy=(ps,english)=>en()?english:ps;
-let profile=null,level="",lessons=[],completed=[];
+const sections=[
+ ["objective","موخه","Learning goal"],["vocabulary","لغتونه او ژبه","Vocabulary"],["explanation","تشریح او بېلګې","Explanation and examples"],["dialogue","مکالمه","Dialogue"],["listening","اورېدل","Listening"],["reading","لوستل","Reading"],["speaking","خبرې کول","Speaking"],["homework","کورنۍ دنده","Homework"]
+];
+function node(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e;}
 function render(){
- const list=$("courseLessons"),view=$("courseLessonView");
- if(!list||!view)return;
- $("courseIntro").textContent=copy("دا ستا د ارزول شوې کچې منظم کورس دی. تشریح ولوله، بېلګې وګوره او د هر درس لنډه ازموینه بریالۍ کړه، څو بل درس خلاص شي.","A structured course for your assessed level. Study the explanation, review examples and pass each lesson check to unlock the next lesson.");
+ const catalog=window.FikrCurriculum,list=$("courseLessons"),view=$("courseLessonView");
+ if(!catalog||!list||!view)return;
+ const lessons=catalog.lessons||[];
+ $("lessonsHeading").textContent=copy("د انګلیسي لومړی صنف: Beginner 1","English Course 1: Beginner 1");
+ $("lessonsStatus").textContent=copy("۱۲ اونۍ · ۴۸ درسونه","12 weeks · 48 lessons");
+ $("courseIntro").textContent=copy("دا د فکر د انګلیسي لومړي صنف منظم نصاب دی. هر درس په ترتیب بشپړ کړه؛ موخه، لغتونه، تشریح، مکالمه، اورېدل، لوستل، خبرې او کورنۍ دنده ترسره کړه.","Fikr’s structured first English course. Complete each lesson in order: goals, vocabulary, explanation, dialogue, listening, reading, speaking and homework.");
  $("courseProgressText").textContent=copy(completed.length+" له "+lessons.length+" درسونه بشپړ شوي",completed.length+" of "+lessons.length+" lessons completed");
  const pct=Math.round(completed.length/Math.max(lessons.length,1)*100);
  $("courseProgressPct").textContent=pct+"%";$("courseProgressBar").style.width=pct+"%";
  list.innerHTML="";
  lessons.forEach((lesson,index)=>{
-  const unlocked=index===0||completed.includes("lesson-"+(index-1)),done=completed.includes("lesson-"+index);
-  const b=document.createElement("button");b.type="button";b.className="course-lesson"+(selected===index?" active":"");b.disabled=!unlocked;
-  const title=document.createElement("b");title.textContent=copy("درس "+(index+1)+": "+lesson.title[1],"Lesson "+(index+1)+": "+lesson.title[0]);b.appendChild(title);
-  const small=document.createElement("small");small.textContent=done?copy("بشپړ شوی","Completed"):unlocked?copy("چمتو دی","Available"):copy("لومړی مخکینی درس بشپړ کړه","Complete the previous lesson first");b.appendChild(small);
-  b.addEventListener("click",()=>{selected=index;passed=false;render();});list.appendChild(b);
+  const done=completed.includes(lesson.id),unlocked=index===0||completed.includes(lessons[index-1].id);
+  const b=node("button","course-lesson"+(selected===index?" active":""),"");
+  b.type="button";b.disabled=!unlocked;
+  b.appendChild(node("b","",copy("درس "+lesson.id+": "+lesson.title,"Lesson "+lesson.id+": "+lesson.title)));
+  b.appendChild(node("small","",done?copy("بشپړ شوی","Completed"):unlocked?copy("پیل ته چمتو","Available"):copy("لومړی مخکینی درس بشپړ کړه","Complete the previous lesson first")));
+  b.addEventListener("click",()=>{selected=index;render();});
+  list.appendChild(b);
  });
  showLesson();
 }
 function showLesson(){
- const lesson=lessons[selected];if(!lesson)return;
- const view=$("courseLessonView");view.classList.remove("hidden");view.innerHTML="";
- const heading=document.createElement("h3");heading.textContent=copy(lesson.title[1],lesson.title[0]);view.appendChild(heading);
- const goal=document.createElement("p");goal.textContent=copy("د زده‌کړې موخه: "+lesson.goal[1],"Learning goal: "+lesson.goal[0]);view.appendChild(goal);
- const explanation=document.createElement("p");explanation.textContent=copy(lesson.explain[1],lesson.explain[0]);view.appendChild(explanation);
- const examples=document.createElement("div");examples.className="course-examples";lesson.examples.forEach(x=>{const p=document.createElement("p");p.textContent=x;examples.appendChild(p);});view.appendChild(examples);
- const question=document.createElement("h4");question.textContent=copy(lesson.task[1],lesson.task[0]);view.appendChild(question);
- const feedback=document.createElement("p");feedback.className="course-feedback";feedback.id="courseFeedback";
- lesson.choices[en()?0:1].forEach((choice,index)=>{
-  const b=document.createElement("button");b.type="button";b.className="course-option";b.textContent=choice;
-  b.addEventListener("click",()=>{
-   view.querySelectorAll(".course-option").forEach(x=>x.disabled=true);
-   if(index===lesson.correct){
-    passed=true;b.classList.add("correct");feedback.textContent=copy("سم ځواب. "+lesson.why[1],"Correct. "+lesson.why[0]);
-    const finish=document.createElement("button");finish.type="button";finish.className="primary course-done";finish.textContent=completed.includes("lesson-"+selected)?copy("درس بشپړ شوی","Lesson completed"):copy("درس بشپړ کړه او بل خلاص کړه","Complete lesson and unlock next");finish.disabled=completed.includes("lesson-"+selected);finish.addEventListener("click",complete);view.appendChild(finish);
-   }else{
-    b.classList.add("wrong");feedback.textContent=copy("دا ځواب سم نه دی. تشریح بیا ولوله او بیا هڅه وکړه.","Not quite. Review the explanation and try again.");
-    const retry=document.createElement("button");retry.type="button";retry.className="primary";retry.textContent=copy("بیا هڅه وکړه","Try again");retry.addEventListener("click",()=>{passed=false;showLesson();});view.appendChild(retry);
-   }
-  });view.appendChild(b);
+ const lesson=window.FikrCurriculum?.lessons?.[selected],view=$("courseLessonView");
+ if(!lesson||!view)return;
+ view.innerHTML="";view.classList.remove("hidden");
+ view.appendChild(node("h3","",copy("درس "+lesson.id+": "+lesson.title,"Lesson "+lesson.id+": "+lesson.title)));
+ sections.forEach(([key,ps,enLabel])=>{
+  if(!lesson[key])return;
+  const section=node("section","course-book-section");
+  section.appendChild(node("h4","",copy(ps,enLabel)));
+  section.appendChild(node("p","",lesson[key]));
+  view.appendChild(section);
  });
- view.appendChild(feedback);
+ const details=node("details","course-answer-key");
+ details.appendChild(node("summary","",copy("د استاد ارزونه او د ځوابونو لارښود","Teacher assessment and answer guide")));
+ details.appendChild(node("p","",lesson.assessment||""));
+ if(lesson.teacherNotes)details.appendChild(node("p","",lesson.teacherNotes));
+ view.appendChild(details);
+ const done=completed.includes(lesson.id);
+ const action=node("button","primary course-done",done?copy("دا درس بشپړ شوی","Lesson completed"):copy("درس بشپړ کړه او بل درس خلاص کړه","Complete lesson and unlock next"));
+ action.type="button";action.disabled=done;
+ action.addEventListener("click",completeCurrent);
+ view.appendChild(action);
+ const status=node("p","course-feedback","");status.id="courseFeedback";view.appendChild(status);
 }
-async function complete(){
- if(!passed)return;
- const key="lesson-"+selected;if(!completed.includes(key))completed.push(key);
- profile.courseProgress=profile.courseProgress||{};profile.courseProgress[level]={completed,updatedAt:new Date().toISOString()};
- const feedback=$("courseFeedback");
+async function completeCurrent(){
+ const lesson=window.FikrCurriculum.lessons[selected];
+ if(!lesson||completed.includes(lesson.id))return;
+ completed=[...completed,lesson.id].sort((a,b)=>a-b);
+ const status=$("courseFeedback");
  try{
   if(!window.fikrSaveCourseProgress)throw new Error("Cloud save unavailable");
-  await window.fikrSaveCourseProgress(level,completed);
-  feedback.textContent=copy("پرمختګ خوندي شو؛ بل درس خلاص شو.","Progress saved. The next lesson is now unlocked.");
- }catch(error){console.error("Course progress save failed",error);feedback.textContent=copy("درس په دې ناسته کې بشپړ شو، خو آنلاین ثبت نه شو. بیا ننوتل وازمویه.","Completed for this session, but cloud saving failed. Please sign in again.");}
+  await window.fikrSaveCourseProgress("beginner1",completed);
+  student.courseProgress=student.courseProgress||{};
+  student.courseProgress.beginner1={completed};
+  status.textContent=copy("پرمختګ دې خوندي شو؛ راتلونکی درس خلاص شو.","Progress saved. The next lesson is unlocked.");
+ }catch(error){
+  completed=completed.filter(id=>id!==lesson.id);
+  console.error("Beginner 1 progress save failed",error);
+  status.textContent=copy("پرمختګ آنلاین ثبت نه شو. انټرنېټ او خپل حساب وګوره؛ بیا هڅه وکړه.","Progress could not be saved. Check your connection and sign-in, then try again.");
+ }
+ render();
+ window.fikrRenderProgress?.();
+}
+function init(profile){
+ student=profile||{};
+ const saved=student.courseProgress?.beginner1?.completed;
+ completed=Array.isArray(saved)?saved.filter(id=>Number.isInteger(id)&&id>=1&&id<=48):[];
+ selected=Math.min(selected,47);
  render();
 }
-function init(assessedLevel,student){
- level=assessedLevel;profile=student||{};lessons=window.FikrCurriculum?.levels?.[level]||[];
- completed=Array.isArray(profile.courseProgress?.[level]?.completed)?profile.courseProgress[level].completed:[];
- selected=Math.min(selected,Math.max(lessons.length-1,0));render();
-}
-window.FikrCourseUI={render:()=>render(),init};
+function summary(){return {completed:completed.length,total:48,percent:Math.round(completed.length/48*100)};}
+window.FikrCourseUI={init,render,summary};
 })();
