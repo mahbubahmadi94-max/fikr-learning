@@ -337,3 +337,30 @@ test('notification control is clearly disabled until notifications are implement
   await page.goto('/');
   await expect(page.locator('.actions .iconbtn')).toBeDisabled();
 });
+
+test('mobile navigation keeps identical fixed dimensions on every screen and prevents double-tap zoom', async ({ page }) => {
+  await page.setViewportSize({width:390,height:844});
+  await page.goto('/');
+  const nav=page.locator('.bottomnav');
+  await expect(nav).toBeVisible();
+  const baseline=await nav.evaluate(el=>({
+    position:getComputedStyle(el).position,
+    height:el.getBoundingClientRect().height,
+    buttons:[...el.querySelectorAll('button')].map(button=>button.getBoundingClientRect().height),
+    columns:getComputedStyle(el).gridTemplateColumns
+  }));
+  expect(baseline.position).toBe('fixed');
+  expect(baseline.height).toBe(76);
+  expect(baseline.buttons).toEqual([60,60,60,60,60]);
+  for(const id of ['lessons','placement','progress','more','home']){
+    await page.locator('.bottomnav [data-open-screen="'+id+'"]').click();
+    const current=await nav.evaluate(el=>({
+      height:el.getBoundingClientRect().height,
+      buttons:[...el.querySelectorAll('button')].map(button=>button.getBoundingClientRect().height)
+    }));
+    expect(current).toEqual({height:76,buttons:[60,60,60,60,60]});
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)).toBeTruthy();
+  }
+  await expect(page.locator('meta[name="viewport"]')).toHaveAttribute('content',/maximum-scale=1.*user-scalable=no/);
+  expect(await page.locator('html').evaluate(el=>getComputedStyle(el).touchAction)).toBe('manipulation');
+});
