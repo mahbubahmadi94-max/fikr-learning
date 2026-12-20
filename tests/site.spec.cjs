@@ -14,12 +14,14 @@ test('language button switches interface direction and persists choice', async (
   await page.locator('#lang').click();
   await expect(page.locator('html')).toHaveAttribute('lang','en');
   await expect(page.locator('html')).toHaveAttribute('dir','ltr');
+  await expect(page.locator('header.top .profile small')).toHaveText('Intermediate · Demo account');
   await expect(page.locator('#home h2').first()).toHaveText('Today’s lesson');
   await page.reload();
   await expect(page.locator('html')).toHaveAttribute('lang','en');
   await page.locator('#lang').click();
   await expect(page.locator('html')).toHaveAttribute('lang','ps');
   await expect(page.locator('html')).toHaveAttribute('dir','rtl');
+  await expect(page.locator('header.top .profile small')).toHaveText('منځنۍ کچه · د نمونې حساب');
 });
 
 test('quiz completes three questions and retry starts only on request', async ({ page }) => {
