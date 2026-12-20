@@ -99,7 +99,7 @@ test('language button switches real-data dashboard labels and persists choice', 
   await expect(page.locator('#studentOverviewTitle')).toHaveText('زما د زده‌کوونکي معلومات');
   await expect(page.locator('#gradeCaption')).toHaveText('ټولګی / تعلیمي درجه');
   await expect(page.locator('#activityTitle')).toHaveText('د زده‌کړې فعالیت');
-  await expect(page.locator('#lessonsHeading')).toHaveText('زما درسونه');
+  await expect(page.locator('#lessonsHeading')).toHaveText('د انګلیسي لومړی کورس: له الفبا څخه');
   await expect(page.locator('#progressHeading')).toHaveText('زما پرمختګ');
   await expect(page.locator('.stats')).toHaveCount(0);
   await expect(page.locator('.chart')).toHaveCount(0);
