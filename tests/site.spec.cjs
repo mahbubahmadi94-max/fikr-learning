@@ -244,6 +244,7 @@ test('adaptive diagnostic changes difficulty and finishes with skill estimates',
   await expect(page.locator('#placementRetry')).toBeVisible();
   await page.locator('.bottomnav [data-open-screen="lessons"]').click();
   await expect(page.locator('#alphabetCourse')).toBeVisible();
+  await page.locator('.bottomnav [data-open-screen="placement"]').click();
   await page.locator('#placementRetry').click();
   await expect(page.locator('#placementStep')).toContainText('تطبيقي پوښتنه ۱');
   await expect(page.locator('#placementNext')).toBeDisabled();
