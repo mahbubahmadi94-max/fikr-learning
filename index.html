@@ -184,7 +184,7 @@ function applyFikrLanguage(language){
  });
  document.documentElement.lang=language;
  document.documentElement.dir=language==='ps'?'rtl':'ltr';
- document.body.style.fontFamily=language==='ps'?'"Noto Sans Arabic",Tahoma,sans-serif:'"Noto Sans",Arial,sans-serif';
+ document.body.style.fontFamily=language==='ps'?'"Noto Sans Arabic",Tahoma,sans-serif':'"Noto Sans",Arial,sans-serif';
  document.querySelectorAll('.question').forEach(button=>{button.style.textAlign=language==='ps'?'right':'left';});
  const langButton=document.getElementById('lang');
  langButton.textContent=language==='ps'?'English':'پښتو';
