@@ -105,7 +105,7 @@ test('student sees lesson material without exposed teacher answer keys',async({p
 test('lessons unlock sequentially after the learner marks the previous lesson complete',async({page})=>{
   await page.goto('/');
   await page.locator('#lang').click();
-  await page.locator('[data-open-screen="lessons"]').click();
+  await page.locator('.bottomnav [data-open-screen="lessons"]').click();
   const lessons=page.locator('#courseLessons .course-lesson');
   await expect(lessons).toHaveCount(48);
   await expect(lessons.nth(0)).toBeEnabled();
@@ -119,7 +119,7 @@ test('lessons unlock sequentially after the learner marks the previous lesson co
 test('saved Beginner 1 progress is shown and old level progress is not counted',async({page})=>{
   await page.goto('/');
   await expect(page.locator('#progressCourseText')).toContainText('له ۴۸ څخه ۰');
-  await expect(page.locator('#progressCourseBar')).toHaveAttribute('style',/width: 0%/);
+  await expect(page.locator('#progressCourseBar')).toHaveAttribute('style',/width:\s*0%/);
 });
 
 test('language switch translates the main interface and keeps course content usable',async({page})=>{
