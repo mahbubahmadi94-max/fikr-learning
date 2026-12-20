@@ -4,6 +4,7 @@ let selected=0,student={},completed=[];
 const $=id=>document.getElementById(id);
 const en=()=>document.documentElement.lang==="en";
 const copy=(ps,english)=>en()?english:ps;
+const digits=value=>en()?String(value):String(value).replace(/\\d/g,d=>"۰۱۲۳۴۵۶۷۸۹"[Number(d)]);
 const sections=[
  ["objective","موخه","Learning goal"],["vocabulary","لغتونه او ژبه","Vocabulary"],["explanation","تشریح او بېلګې","Explanation and examples"],["dialogue","مکالمه","Dialogue"],["listening","اورېدل","Listening"],["reading","لوستل","Reading"],["speaking","خبرې کول","Speaking"],["homework","کورنۍ دنده","Homework"]
 ];
@@ -15,9 +16,9 @@ function render(){
  $("lessonsHeading").textContent=copy("د انګلیسي لومړی صنف: Beginner 1","English Course 1: Beginner 1");
  $("lessonsStatus").textContent=copy("۱۲ اونۍ · ۴۸ درسونه","12 weeks · 48 lessons");
  $("courseIntro").textContent=copy("دا د فکر د انګلیسي لومړي صنف منظم نصاب دی. هر درس په ترتیب بشپړ کړه؛ موخه، لغتونه، تشریح، مکالمه، اورېدل، لوستل، خبرې او کورنۍ دنده ترسره کړه.","Fikr’s structured first English course. Complete each lesson in order: goals, vocabulary, explanation, dialogue, listening, reading, speaking and homework.");
- $("courseProgressText").textContent=copy(completed.length+" له "+lessons.length+" درسونه بشپړ شوي",completed.length+" of "+lessons.length+" lessons completed");
+ $("courseProgressText").textContent=copy(digits(completed.length)+" له "+digits(lessons.length)+" درسونه بشپړ شوي",completed.length+" of "+lessons.length+" lessons completed");
  const pct=Math.round(completed.length/Math.max(lessons.length,1)*100);
- $("courseProgressPct").textContent=pct+"%";$("courseProgressBar").style.width=pct+"%";
+ $("courseProgressPct").textContent=digits(pct)+(en()?"%":"٪");$("courseProgressBar").style.width=pct+"%";
  list.innerHTML="";
  lessons.forEach((lesson,index)=>{
   const done=completed.includes(lesson.id),unlocked=index===0||completed.includes(lessons[index-1].id);
