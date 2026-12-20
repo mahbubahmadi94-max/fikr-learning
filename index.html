@@ -213,7 +213,7 @@ function applyFikrLanguage(language){
  if(streakValue)streakValue.textContent=language==='en'?'5 days':'۵ ورځې';
  const langButton=document.getElementById('lang');
  langButton.textContent=language==='ps'?'English':'Pashto';
- langButton.setAttribute('aria-label',language==='ps'?'Switch interface to English':'ژبه پښتو ته واړوئ');
+ langButton.setAttribute('aria-label',language==='ps'?'ژبه انګلیسي ته واړوئ':'Switch interface to Pashto');
  updateQuizLanguage();
  localizePageDigits(language);
  try{localStorage.setItem('fikr-language',language);}catch(error){}
