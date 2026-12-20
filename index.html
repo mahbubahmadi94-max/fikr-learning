@@ -345,7 +345,9 @@ const planCopy={
  reading:{ps:"لوستل",en:"Reading",topics:[["د لنډو متنونو اصلي نظر","Finding the main idea"],["د متن له منځه جزئیات موندل","Finding supporting details"],["د اړیکو او پایلو پېژندل","Understanding cause and effect"],["د ناپېژندو لغتونو معنا اټکلول","Guessing unfamiliar words"],["د نظر او حقیقت توپیر","Fact vs opinion"],["د لوستلو چټکتیا او پوهه","Reading fluency and comprehension"],["د لوستلو ګډه ارزونه","Reading review"]]}
 };
 function planText(ps,en){return document.documentElement.lang==="en"?en:ps;}
+let activeLearningPlan=null;
 function renderLearningPlan(plan){
+ activeLearningPlan=plan;
  const en=document.documentElement.lang==="en";
  const status=document.getElementById("planStatus"),summary=document.getElementById("planSummary"),days=document.getElementById("planDays");
  document.getElementById("planHeading").textContent=en?"My personalised learning plan":"زما شخصي زده‌کړیز پلان";
@@ -480,6 +482,6 @@ onAuthStateChanged(auth,async user=>{
  }
  labels();
 });
-document.getElementById("lang").addEventListener("click",()=>setTimeout(labels,0));
+document.getElementById("lang").addEventListener("click",()=>setTimeout(()=>{labels();if(activeLearningPlan)renderLearningPlan(activeLearningPlan);},0));
 </script>
 </body></html>
