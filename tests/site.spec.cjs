@@ -22,26 +22,26 @@ test('language button switches interface direction and persists choice', async (
   await expect(page.locator('html')).toHaveAttribute('dir','rtl');
 });
 
-test('quiz answers three questions, finishes, and retries without auto-restarting', async ({ page }) => {
+test('quiz completes three questions and retry starts only on request', async ({ page }) => {
   await page.goto('/');
+  await page.locator('#lang').click();
   await page.locator('[data-open-screen="exams"]').click();
   await page.locator('#answers button').nth(1).click();
-  await expect(page.locator('#next')).toBeVisible();
   await page.locator('#next').click();
   await page.locator('#answers button').nth(1).click();
   await page.locator('#next').click();
   await page.locator('#answers button').nth(0).click();
   await expect(page.locator('#again')).toBeVisible();
-  await expect(page.locator('#quiz-score')).toContainText('3');
-  await expect(page.locator('#quiz-step')).toContainText('3');
+  await expect(page.locator('#quiz-score')).toHaveText('Score: 3');
+  await expect(page.locator('#quiz-step')).toHaveText('Question 3 of 3');
   await page.waitForTimeout(500);
-  await expect(page.locator('#quiz-step')).toContainText('3');
+  await expect(page.locator('#quiz-step')).toHaveText('Question 3 of 3');
   await page.locator('#again').click();
-  await expect(page.locator('#quiz-step')).toContainText('1');
-  await expect(page.locator('#quiz-score')).toContainText('0');
+  await expect(page.locator('#quiz-step')).toHaveText('Question 1 of 3');
+  await expect(page.locator('#quiz-score')).toHaveText('Score: 0');
 });
 
-test('quiz remains bilingual when switching language mid-question', async ({ page }) => {
+test('quiz prompt and answers translate when language changes mid-question', async ({ page }) => {
   await page.goto('/');
   await page.locator('[data-open-screen="exams"]').click();
   await page.locator('#lang').click();
