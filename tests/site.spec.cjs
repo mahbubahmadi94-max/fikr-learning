@@ -356,3 +356,22 @@ test('mobile app shell scrolls content while tab bar stays stationary', async ({
   const next=await nav.boundingBox();
   expect(Math.abs(next.y-before.y)).toBeLessThan(1);
 });
+
+test('welcome banner keeps the same size across all mobile screens', async ({ page }) => {
+  await page.setViewportSize({width:390,height:844});
+  await page.goto('/');
+  const banner=page.locator('.welcome');
+  const screens=['home','lessons','placement','progress','more'];
+  let expected;
+  for(const screen of screens){
+    await page.locator('.bottomnav [data-open-screen="'+screen+'"]').click();
+    if(screen==='home'){
+      expected=await banner.boundingBox();
+    }else{
+      const current=await banner.boundingBox();
+      expect(current).not.toBeNull();
+      expect(Math.abs(current.height-expected.height)).toBeLessThan(1);
+      expect(Math.abs(current.width-expected.width)).toBeLessThan(1);
+    }
+  }
+});
