@@ -148,6 +148,7 @@ test('signed-in student profile fields load from Firestore and render on dashboa
   await expect(page.locator('#dashboardLanguage')).toHaveText('English');
   await expect(page.locator('#studentOverviewStatus')).toHaveText('حساب فعال دی');
   await expect(page.locator('#progressAssessmentText')).toContainText('B1');
+  await page.locator('.bottomnav [data-open-screen="lessons"]').click();
   await expect(page.locator('#alphabetCourse')).toBeHidden();
   await expect(page.locator('#courseGate')).toBeVisible();
   await expect(page.locator('#courseGate')).toContainText('B1');
@@ -169,8 +170,8 @@ test('dashboard and progress contain no fictional student metrics', async ({ pag
 test('Pre-A1 alphabet course displays all 26 letters and letter details', async ({ page }) => {
  await page.route('https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js', async route => route.fulfill({status:200,contentType:'application/javascript',body:`const profile={uid:'test-student-uid',displayName:'Test Student',email:'student@example.com',preferredLanguage:'ps',placementAssessment:{level:'Pre-A1',score:1,total:12,skills:{grammar:{correct:1,total:4},vocabulary:{correct:0,total:4},reading:{correct:0,total:4}}}};export function getFirestore(){return {};}export function doc(db,...parts){return {path:parts.join('/')};}export async function getDoc(){return {exists:()=>true,data:()=>profile};}export async function setDoc(){}export function serverTimestamp(){return null;}`}));
  await page.goto('/');
- await expect(page.locator('#alphabetCourse')).toBeVisible();
  await page.locator('.bottomnav [data-open-screen="lessons"]').click();
+ await expect(page.locator('#alphabetCourse')).toBeVisible();
  await expect(page.locator('#lessons')).toHaveClass(/active/);
  await expect(page.locator('#alphabetGrid button')).toHaveCount(26);
  await expect(page.locator('#letterPair')).toHaveText('A a');
@@ -185,6 +186,7 @@ test('Pre-A1 alphabet course displays all 26 letters and letter details', async 
 test('Pre-A1 alphabet course is translated into English', async ({ page }) => {
  await page.route('https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js', async route => route.fulfill({status:200,contentType:'application/javascript',body:`const profile={uid:'test-student-uid',displayName:'Test Student',email:'student@example.com',preferredLanguage:'en',placementAssessment:{level:'Pre-A1',score:1,total:12,skills:{grammar:{correct:1,total:4},vocabulary:{correct:0,total:4},reading:{correct:0,total:4}}}};export function getFirestore(){return {};}export function doc(db,...parts){return {path:parts.join('/')};}export async function getDoc(){return {exists:()=>true,data:()=>profile};}export async function setDoc(){}export function serverTimestamp(){return null;}`}));
  await page.goto('/');
+ await page.locator('.bottomnav [data-open-screen="lessons"]').click();
  await expect(page.locator('#alphabetCourse')).toBeVisible();
  await page.locator('#lang').click();
  await page.locator('.bottomnav [data-open-screen="lessons"]').click();
@@ -279,6 +281,7 @@ test('main interface starts without uncaught JavaScript errors and gates lessons
   page.on('pageerror', error => pageErrors.push(error.message));
   await page.goto('/');
   await page.locator('#lang').click();
+  await page.locator('.bottomnav [data-open-screen="lessons"]').click();
   await expect(page.locator('#alphabetCourse')).toBeHidden();
   await expect(page.locator('#courseGate')).toBeVisible();
   await expect(page.locator('#courseGate')).toContainText('Complete the English placement assessment first');
