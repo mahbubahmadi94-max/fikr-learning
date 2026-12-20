@@ -193,6 +193,7 @@ function renderCourseProgress(){
  const bar=$("progressCourseBar");if(bar)bar.style.width=summary.percent+"%";
  const activity=$("activityEmpty");if(activity)activity.textContent=en?value+" · "+summary.percent+"% complete":value+" · "+summary.percent+"٪ بشپړ شوي";
  const tag=$("activityTag");if(tag)tag.textContent=en?"Course progress":"د کورس پرمختګ";
+ localizePageDigits();
 }
 function renderStudentProfile(){
  const en=english(),p=studentProfile||{};
