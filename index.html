@@ -192,6 +192,8 @@ function applyFikrLanguage(language){
  const profileDetails=document.querySelector('header.top .profile small');
  if(profileName)profileName.textContent=language==='en'?'Ahmadullah':'احمدالله';
  if(profileDetails)profileDetails.textContent=language==='en'?'Intermediate · Demo account':'منځنۍ کچه · د نمونې حساب';
+ const streakValue=document.querySelector('.stats > .stat:nth-child(3) strong');
+ if(streakValue)streakValue.textContent=language==='en'?'5 days':'۵ ورځې';
  const langButton=document.getElementById('lang');
  langButton.textContent=language==='ps'?'English':'پښتو';
  langButton.setAttribute('aria-label',language==='ps'?'Switch interface to English':'ژبه پښتو ته واړوئ');
