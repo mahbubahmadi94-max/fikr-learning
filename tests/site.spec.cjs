@@ -1,0 +1,52 @@
+const { test, expect } = require('@playwright/test');
+
+test('navigation buttons switch all five screens', async ({ page }) => {
+  await page.goto('/');
+  for (const id of ['lessons','exams','progress','more','home']) {
+    await page.locator('[data-open-screen="'+id+'"]').last().click();
+    await expect(page.locator('#'+id)).toHaveClass(/active/);
+    await expect(page.locator('.bottomnav [data-screen="'+id+'"]')).toHaveClass(/active/);
+  }
+});
+
+test('language button switches interface direction and persists choice', async ({ page }) => {
+  await page.goto('/');
+  await page.locator('#lang').click();
+  await expect(page.locator('html')).toHaveAttribute('lang','en');
+  await expect(page.locator('html')).toHaveAttribute('dir','ltr');
+  await expect(page.locator('#home h2').first()).toHaveText('Today’s lesson');
+  await page.reload();
+  await expect(page.locator('html')).toHaveAttribute('lang','en');
+  await page.locator('#lang').click();
+  await expect(page.locator('html')).toHaveAttribute('lang','ps');
+  await expect(page.locator('html')).toHaveAttribute('dir','rtl');
+});
+
+test('quiz completes three questions and retry starts only on request', async ({ page }) => {
+  await page.goto('/');
+  await page.locator('#lang').click();
+  await page.locator('[data-open-screen="exams"]').click();
+  await page.locator('#answers button').nth(1).click();
+  await page.locator('#next').click();
+  await page.locator('#answers button').nth(1).click();
+  await page.locator('#next').click();
+  await page.locator('#answers button').nth(0).click();
+  await expect(page.locator('#again')).toBeVisible();
+  await expect(page.locator('#quiz-score')).toHaveText('Score: 3');
+  await expect(page.locator('#quiz-step')).toHaveText('Question 3 of 3');
+  await page.waitForTimeout(500);
+  await expect(page.locator('#quiz-step')).toHaveText('Question 3 of 3');
+  await page.locator('#again').click();
+  await expect(page.locator('#quiz-step')).toHaveText('Question 1 of 3');
+  await expect(page.locator('#quiz-score')).toHaveText('Score: 0');
+});
+
+test('quiz prompt and answers translate when language changes mid-question', async ({ page }) => {
+  await page.goto('/');
+  await page.locator('[data-open-screen="exams"]').click();
+  await page.locator('#lang').click();
+  await expect(page.locator('#q')).toHaveText('Choose the correct sentence:');
+  await page.locator('#lang').click();
+  await expect(page.locator('#q')).toHaveText('سمه جمله وټاکه:');
+  await expect(page.locator('#quiz-score')).toContainText('نمرې');
+});
