@@ -127,7 +127,7 @@ async function finishPlacement(){
  const status=document.getElementById('placementSaveStatus');
  if(!window.fikrSavePlacementResult){status.textContent=en?'Sign in to save this result.':'د پایلې د ثبت لپاره خپل حساب ته ننوځه.';return;}
  status.textContent=en?'Saving your diagnostic…':'تشخیصي پایله دې ثبتېږي…';
- try{await window.fikrSavePlacementResult(result);status.textContent=en?'Your diagnostic was saved to your student profile.':'تشخیصي پایله دې په پروفایل کې ثبت شوه.';}
+ try{await window.fikrSavePlacementResult(result);if(studentProfile){studentProfile.placementAssessment={...result};renderStudentProfile();}status.textContent=en?'Your diagnostic was saved to your student profile.':'تشخیصي پایله دې په پروفایل کې ثبت شوه.';}
  catch(error){console.error('Placement result save failed:',error);status.textContent=en?'Could not save. Please sign in and try again.':'پایله ثبت نه شوه؛ خپل حساب ته ننوځه او بیا هڅه وکړه.';}
 }
 document.getElementById('placementNext').addEventListener('click',()=>{if(!diagnosticSession)return;if(diagnosticSession.done){finishPlacement();return;}if(diagnosticSession.answers.length===12){finishPlacement();return;}renderPlacementQuestion();});
