@@ -46,6 +46,49 @@ test('language button switches real-data dashboard labels and persists choice', 
   await expect(page.locator('.brand small')).toHaveText('زده‌کړه · تمرین · وده');
 });
 
+test('signed-in student profile fields load from Firestore and render on dashboard', async ({ page }) => {
+  const pageErrors = [];
+  page.on('pageerror', error => pageErrors.push(error.message));
+  await page.route('https://www.gstatic.com/firebasejs/13.5.1/**', async route => {
+    const url = route.request().url();
+    let body = '';
+    if (url.endsWith('/firebase-app.js')) {
+      body = 'export function initializeApp(config){return {config};}';
+    } else if (url.endsWith('/firebase-auth.js')) {
+      body = `
+        const student={uid:'test-student-uid',displayName:'Test Student',email:'student@example.com'};
+        export function getAuth(){return {currentUser:student};}
+        export function onAuthStateChanged(auth,callback){Promise.resolve().then(()=>callback(student));return ()=>{};}
+        export function createUserWithEmailAndPassword(){return Promise.resolve({user:student});}
+        export function signInWithEmailAndPassword(){return Promise.resolve({user:student});}
+        export function updateProfile(user,profile){Object.assign(user,profile);return Promise.resolve();}
+        export function signOut(){return Promise.resolve();}
+      `;
+    } else if (url.endsWith('/firebase-firestore.js')) {
+      body = `
+        const profile={uid:'test-student-uid',displayName:'Test Student',email:'student@example.com',grade:'10',school:'Kandahar Model School',location:'Kandahar, Kandahar',preferredLanguage:'en',profileCompleted:true,placementAssessment:{score:8,total:12,level:'B1',skills:{grammar:{correct:3,total:5},vocabulary:{correct:3,total:4},reading:{correct:2,total:3}}}};
+        export function getFirestore(){return {};}
+        export function doc(db,...parts){return {path:parts.join('/')};}
+        export async function getDoc(){return {exists:()=>true,data:()=>profile};}
+        export async function setDoc(){}
+        export function serverTimestamp(){return null;}
+      `;
+    } else {
+      return route.continue();
+    }
+    await route.fulfill({status:200,contentType:'application/javascript',body});
+  });
+  await page.goto('/');
+  await expect(page.locator('#welcomeTitle')).toContainText('Test Student');
+  await expect(page.locator('#dashboardGrade')).toHaveText('10');
+  await expect(page.locator('#dashboardSchool')).toHaveText('Kandahar Model School');
+  await expect(page.locator('#dashboardLocation')).toHaveText('Kandahar, Kandahar');
+  await expect(page.locator('#dashboardLanguage')).toHaveText('English');
+  await expect(page.locator('#studentOverviewStatus')).toHaveText('Account active');
+  await expect(page.locator('#progressAssessmentText')).toContainText('B1');
+  expect(pageErrors).toEqual([]);
+});
+
 test('dashboard and progress contain no fictional student metrics', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('.stats')).toHaveCount(0);
