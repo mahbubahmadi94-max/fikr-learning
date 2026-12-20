@@ -42,7 +42,7 @@ const quizQuestions=[
 {question:'What is the past form of “go”?',answers:['goed','went','going'],correct:1,explanation:'د go تېر وخت went دی.',explanationEn:'The past form of “go” is “went”.'},
 {question:'Choose the correct word: “I ___ English every day.”',answers:['study','studies','studying'],correct:0,explanation:'له I سره د اوسني ساده وخت فعل study کاروو.',explanationEn:'With “I”, use the base verb “study” in the present simple.'}
 ];
-let questionIndex=0,quizScore=0,questionAnswered=false,quizFinished=false;
+let questionIndex=0,quizScore=0,questionAnswered=false,quizFinished=false,lastSelectedIndex=null;
 function renderQuestion(){
  const item=quizQuestions[questionIndex];
  document.getElementById('q').textContent=item.question;
@@ -60,10 +60,12 @@ function renderQuestion(){
   document.getElementById('answers').appendChild(button);
  });
  questionAnswered=false;
+ lastSelectedIndex=null;
 }
 function answer(selectedIndex){
  if(questionAnswered||quizFinished)return;
  questionAnswered=true;
+ lastSelectedIndex=selectedIndex;
  const item=quizQuestions[questionIndex];
  if(selectedIndex===item.correct)quizScore++;
  document.querySelectorAll('#answers button').forEach((button,index)=>{
@@ -74,12 +76,26 @@ function answer(selectedIndex){
  document.getElementById('quiz-score').textContent='نمرې: '+quizScore;
  document.getElementById('result').textContent=(fikrLanguage==='en'?(selectedIndex===item.correct?'Correct! ':'Not quite. ')+(item.explanationEn||item.explanation):(selectedIndex===item.correct?'آفرین! سم ځواب دی. ':'سم ځواب نه دی. ')+item.explanation);
  const next=document.getElementById('next');
- if(questionIndex<quizQuestions.length-1){next.textContent='بله پوښتنه';next.classList.remove('hidden');}
+ if(questionIndex<quizQuestions.length-1){next.textContent=fikrLanguage==='en'?'Next question':'بله پوښتنه';next.classList.remove('hidden');}
  else{quizFinished=true;next.classList.add('hidden');document.getElementById('result').textContent+=fikrLanguage==='en'?' Quiz complete. Final score: '+quizScore+' out of '+quizQuestions.length+'. Press Try again to restart.':' ازموینه بشپړه شوه. وروستۍ پایله: له '+quizQuestions.length+' څخه '+quizScore+' سم ځوابونه. د بیا پیل لپاره لاندې تڼۍ کېکاږه.';document.getElementById('again').classList.remove('hidden');}
 }
 function nextQuestion(){if(!questionAnswered||quizFinished||questionIndex>=quizQuestions.length-1)return;questionIndex++;renderQuestion();}
 function resetQuiz(){if(!quizFinished)return;quizFinished=false;questionIndex=0;quizScore=0;renderQuestion();}
 document.getElementById("again").addEventListener("click",resetQuiz);
+
+function updateQuizLanguage(){
+ const step=document.getElementById('quiz-step'),score=document.getElementById('quiz-score');
+ if(!step||!score)return;
+ step.textContent=fikrLanguage==='en'?'Question '+(questionIndex+1)+' of '+quizQuestions.length:'پوښتنه '+(questionIndex+1)+' له '+quizQuestions.length;
+ score.textContent=(fikrLanguage==='en'?'Score: ':'نمرې: ')+quizScore;
+ document.getElementById('next').textContent=fikrLanguage==='en'?'Next question':'بله پوښتنه';
+ document.getElementById('again').textContent=fikrLanguage==='en'?'Try again':'بیا پیل کړه';
+ if(questionAnswered&&lastSelectedIndex!==null){
+  const item=quizQuestions[questionIndex];
+  document.getElementById('result').textContent=(fikrLanguage==='en'?(lastSelectedIndex===item.correct?'Correct! ':'Not quite. ')+(item.explanationEn||item.explanation):(lastSelectedIndex===item.correct?'آفرین! سم ځواب دی. ':'سم ځواب نه دی. ')+item.explanation);
+  if(quizFinished)document.getElementById('result').textContent+=fikrLanguage==='en'?' Quiz complete. Final score: '+quizScore+' out of '+quizQuestions.length+'. Press Try again to restart.':' ازموینه بشپړه شوه. وروستۍ پایله: له '+quizQuestions.length+' څخه '+quizScore+' سم ځوابونه. د بیا پیل لپاره لاندې تڼۍ کېکاږه.';
+ }
+}
 
 const fikrTranslations={
  ps:{
@@ -173,13 +189,14 @@ function applyFikrLanguage(language){
  const langButton=document.getElementById('lang');
  langButton.textContent=language==='ps'?'English':'پښتو';
  langButton.setAttribute('aria-label',language==='ps'?'Switch interface to English':'ژبه پښتو ته واړوئ');
- if(document.getElementById('q'))renderQuestion();
+ updateQuizLanguage();
  try{localStorage.setItem('fikr-language',language);}catch(error){}
 }
 
 let fikrLanguage='ps';
 try{const savedLanguage=localStorage.getItem('fikr-language');if(savedLanguage==='ps'||savedLanguage==='en')fikrLanguage=savedLanguage;}catch(error){}
 applyFikrLanguage(fikrLanguage);
+renderQuestion();
 document.getElementById('lang').addEventListener('click',()=>{
  fikrLanguage=fikrLanguage==='ps'?'en':'ps';
  applyFikrLanguage(fikrLanguage);
