@@ -43,6 +43,15 @@ const quizQuestions=[
 {question:'Choose the correct word: “I ___ English every day.”',questionPs:'سمه کلمه وټاکه: “I ___ English every day.”',answers:['study','studies','studying'],answersPs:['study','studies','studying'],correct:0,explanation:'له I سره د اوسني ساده وخت فعل study کاروو.',explanationEn:'With “I”, use the base verb “study” in the present simple.'}
 ];
 let questionIndex=0,quizScore=0,questionAnswered=false,quizFinished=false,lastSelectedIndex=null;
+function localizePageDigits(language=fikrLanguage){
+ const westernDigits='0123456789',easternDigits='۰۱۲۳۴۵۶۷۸۹';
+ const digitSource=language==='en'?easternDigits:westernDigits;
+ const digitTarget=language==='en'?westernDigits:easternDigits;
+ const digitTable=Object.fromEntries([...digitSource].map((digit,index)=>[digit,digitTarget[index]]));
+ const textWalker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+ let textNode;
+ while((textNode=textWalker.nextNode()))textNode.nodeValue=[...textNode.nodeValue].map(character=>digitTable[character]||character).join('');
+}
 function renderQuestion(){
  const item=quizQuestions[questionIndex];
  document.getElementById('q').textContent=fikrLanguage==='en'?item.question:item.questionPs;
@@ -59,6 +68,7 @@ function renderQuestion(){
   button.addEventListener('click',()=>answer(index));
   document.getElementById('answers').appendChild(button);
  });
+ localizePageDigits();
  questionAnswered=false;
  lastSelectedIndex=null;
 }
@@ -78,6 +88,7 @@ function answer(selectedIndex){
  const next=document.getElementById('next');
  if(questionIndex<quizQuestions.length-1){next.textContent=fikrLanguage==='en'?'Next question':'بله پوښتنه';next.classList.remove('hidden');}
  else{quizFinished=true;next.classList.add('hidden');document.getElementById('result').textContent+=fikrLanguage==='en'?' Quiz complete. Final score: '+quizScore+' out of '+quizQuestions.length+'. Press Try again to restart.':' ازموینه بشپړه شوه. وروستۍ پایله: له '+quizQuestions.length+' څخه '+quizScore+' سم ځوابونه. د بیا پیل لپاره لاندې تڼۍ کېکاږه.';document.getElementById('again').classList.remove('hidden');}
+ localizePageDigits();
 }
 function nextQuestion(){if(!questionAnswered||quizFinished||questionIndex>=quizQuestions.length-1)return;questionIndex++;renderQuestion();}
 function resetQuiz(){if(!quizFinished)return;quizFinished=false;questionIndex=0;quizScore=0;renderQuestion();}
@@ -191,15 +202,7 @@ function applyFikrLanguage(language){
  if(description)description.content=language==='en'?'Fikr: a personal learning companion for study, practice, and progress.':'فکر؛ د زده‌کړې، تمرین او پرمختګ لپاره شخصي تعلیمي ملګری.';
  const notificationButton=document.querySelector('.actions .iconbtn');
  if(notificationButton)notificationButton.setAttribute('aria-label',language==='en'?'Notifications':'خبرتیاوې');
- const westernDigits='0123456789',easternDigits='۰۱۲۳۴۵۶۷۸۹';
- const digitSource=language==='en'?easternDigits:westernDigits;
- const digitTarget=language==='en'?westernDigits:easternDigits;
- const digitTable=Object.fromEntries([...digitSource].map((digit,index)=>[digit,digitTarget[index]]));
- const textWalker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
- let textNode;
- while((textNode=textWalker.nextNode())){
-  textNode.nodeValue=[...textNode.nodeValue].map(character=>digitTable[character]||character).join('');
- }
+
  document.body.style.fontFamily=language==='ps'?'"Noto Sans Arabic",Tahoma,sans-serif':'"Noto Sans",Arial,sans-serif';
  document.querySelectorAll('.question').forEach(button=>{button.style.textAlign=language==='ps'?'right':'left';});
  const profileName=document.querySelector('header.top .profile b');
@@ -212,6 +215,7 @@ function applyFikrLanguage(language){
  langButton.textContent=language==='ps'?'English':'پښتو';
  langButton.setAttribute('aria-label',language==='ps'?'Switch interface to English':'ژبه پښتو ته واړوئ');
  updateQuizLanguage();
+ localizePageDigits(language);
  try{localStorage.setItem('fikr-language',language);}catch(error){}
 }
 
