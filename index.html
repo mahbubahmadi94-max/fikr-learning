@@ -80,7 +80,6 @@ function answer(selectedIndex){
 function nextQuestion(){if(!questionAnswered||quizFinished||questionIndex>=quizQuestions.length-1)return;questionIndex++;renderQuestion();}
 function resetQuiz(){if(!quizFinished)return;quizFinished=false;questionIndex=0;quizScore=0;renderQuestion();}
 document.getElementById("again").addEventListener("click",resetQuiz);
-renderQuestion();
 
 const fikrTranslations={
  ps:{
