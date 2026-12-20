@@ -52,6 +52,7 @@ test('unauthenticated visitors can see only the account registration and sign-in
   await expect(page.locator('main')).toBeHidden();
   await expect(page.locator('header.top')).toBeHidden();
   await expect(page.locator('.bottomnav')).toBeHidden();
+  await expect(page.locator('.welcome')).toBeHidden();
   await expect(page.locator('#authClose')).toBeHidden();
   await expect(page.locator('#authLang')).toBeVisible();
   await page.locator('#authLang').click();
@@ -80,7 +81,7 @@ test('language button switches real-data dashboard labels and persists choice', 
   await expect(page.locator('#studentOverviewTitle')).toHaveText('My student information');
   await expect(page.locator('#gradeCaption')).toHaveText('Grade / education level');
   await expect(page.locator('#activityTitle')).toHaveText('Learning activity');
-  await expect(page.locator('#lessonsHeading')).toHaveText('My lessons');
+  await expect(page.locator('#lessonsHeading')).toHaveText('First English course: Start with the alphabet');
   await expect(page.locator('#progressHeading')).toHaveText('My progress');
   await expect(page.locator('.stats')).toHaveCount(0);
   await expect(page.locator('.chart')).toHaveCount(0);
@@ -257,4 +258,19 @@ test('personalized learning plan is available and requires a signed-in saved ass
   await expect(page.locator('#generatePlan')).toBeVisible();
   await page.locator('#generatePlan').click();
   await expect(page.locator('#planStatus')).toContainText('د کچې ازموینې پایله ونه موندل شوه');
+});
+
+
+test('main interface starts without uncaught JavaScript errors and renders alphabet', async ({ page }) => {
+  const pageErrors = [];
+  page.on('pageerror', error => pageErrors.push(error.message));
+  await page.goto('/');
+  await expect(page.locator('#alphabetGrid button')).toHaveCount(26);
+  await expect(page.locator('#letterPair')).toHaveText('A a');
+  expect(pageErrors).toEqual([]);
+});
+
+test('notification control is clearly disabled until notifications are implemented', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('.actions .iconbtn')).toBeDisabled();
 });
