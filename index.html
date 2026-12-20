@@ -34,6 +34,16 @@
 </div>
 <script>
 function openScreen(id){const target=document.getElementById(id);if(!target||!target.classList.contains('screen'))return false;document.querySelectorAll('.screen').forEach(x=>x.classList.toggle('active',x===target));document.querySelectorAll('.bottomnav button').forEach(x=>x.classList.toggle('active',x.dataset.screen===id));try{window.scrollTo({top:0,behavior:'smooth'});}catch(error){window.scrollTo(0,0);}return true;}
+function localizePageDigits(language=fikrLanguage){
+ const westernDigits='0123456789',easternDigits='۰۱۲۳۴۵۶۷۸۹';
+ const digitSource=language==='en'?easternDigits:westernDigits;
+ const digitTarget=language==='en'?westernDigits:easternDigits;
+ const digitTable=Object.fromEntries([...digitSource].map((digit,index)=>[digit,digitTarget[index]]));
+ const textWalker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+ let textNode;
+ while((textNode=textWalker.nextNode()))textNode.nodeValue=[...textNode.nodeValue].map(character=>digitTable[character]||character).join('').replace(/[٪%]/g,language==='en'?'%':'٪');
+}
+
 const placementQuestions=[
  {skill:'grammar',q:'Choose the correct sentence.',ps:'سمه جمله وټاکه.',a:['He go to school every day.','He goes to school every day.','He going to school every day.'],ap:['He go to school every day.','He goes to school every day.','He going to school every day.'],correct:1},
  {skill:'vocabulary',q:'What does “rapid” mean?',ps:'د “rapid” کلمه څه معنا لري؟',a:['Fast','Quiet','Expensive'],ap:['چټک','غلی','ګران بیه'],correct:0},
