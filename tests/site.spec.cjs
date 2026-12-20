@@ -19,7 +19,7 @@ test('language button switches interface direction and persists choice', async (
   await expect(page.locator('.stats > .stat:nth-child(3) strong')).toHaveText('5 days');
   await expect(page.locator('.actions .iconbtn')).toHaveAttribute('aria-label','Notifications');
   const englishVisibleText = await page.locator('body').innerText();
-  expect(englishVisibleText).not.toMatch(/[\\u0600-\\u06FF]/);
+  expect(englishVisibleText).not.toMatch(/[\u0600-\u06FF]/);
   await expect(page).toHaveTitle('Fikr | Student Dashboard');
   await expect(page.locator('header.top .profile b')).toHaveText('Ahmadullah');
   await expect(page.locator('.stats > .stat:nth-child(3) strong')).toHaveText('5 days');
