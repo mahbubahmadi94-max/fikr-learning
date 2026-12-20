@@ -24,6 +24,11 @@ test('language button switches interface direction and persists choice', async (
   await expect(page.locator('header.top .profile b')).toHaveText('Ahmadullah');
   await expect(page.locator('.stats > .stat:nth-child(3) strong')).toHaveText('5 days');
   await expect(page.locator('#home h2').first()).toHaveText('Today’s lesson');
+  await expect(page.locator('.stats > .stat:nth-child(1) span:not(.ico)')).toHaveText('English progress');
+  await expect(page.locator('.stats > .stat:nth-child(2) span:not(.ico)')).toHaveText('Hours this week');
+  await expect(page.locator('.stats > .stat:nth-child(4) span:not(.ico)')).toHaveText('Badges earned');
+  await expect(page.locator('.lesson h3')).toHaveText('Daily conversations');
+  await expect(page.locator('.shell > .notice')).toHaveCount(0);
   await page.reload();
   await expect(page.locator('html')).toHaveAttribute('lang','en');
   await page.locator('#lang').click();
@@ -36,6 +41,14 @@ test('language button switches interface direction and persists choice', async (
   await expect(page).toHaveTitle('فکر | د زده‌کوونکي ډشبورډ');
   await expect(page.locator('.brand small')).toHaveText('زده‌کړه · تمرین · وده');
   await expect(page.locator('.lesson h3')).toHaveText('ورځنۍ خبرې اترې');
+  await expect(page.locator('.stats > .stat:nth-child(1) span:not(.ico)')).toHaveText('د انګلیسي پرمختګ');
+  await expect(page.locator('.stats > .stat:nth-child(2) span:not(.ico)')).toHaveText('د دې اوونۍ ساعتونه');
+  await expect(page.locator('.stats > .stat:nth-child(4) span:not(.ico)')).toHaveText('ترلاسه شوې نښانې');
+  await expect(page.locator('#home .topic b').nth(0)).toHaveText('حروف اضافه (Prepositions)');
+  await expect(page.locator('#home .topic b').nth(1)).toHaveText('تېر زمان (Past tense)');
+  await expect(page.locator('#home .topic b').nth(2)).toHaveText('لغتونه (Vocabulary)');
+  await expect(page.locator('#home .topic b').nth(3)).toHaveText('لوستل (Reading)');
+  await expect(page.locator('.shell > .notice')).toHaveCount(0);
   await expect(page.locator('#home .subject b').nth(5)).toHaveText('حروف اضافه (Prepositions)');
   await expect(page.locator('#home .subject b').nth(6)).toHaveText('تېر زمان (Past tense)');
   await page.locator('.bottomnav [data-open-screen="progress"]').click();
