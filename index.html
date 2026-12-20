@@ -249,6 +249,7 @@ document.getElementById('lang').addEventListener('click',()=>{
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
 import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, updateProfile, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+import { getFirestore, doc, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 const firebaseConfig = {
  apiKey: "AIzaSyCqbqQMpUBtXTYgh-mqjBnZk3_J7Q8WcOE",
  authDomain: "fikr-a6da5.firebaseapp.com",
@@ -259,9 +260,21 @@ const firebaseConfig = {
 };
 const app=initializeApp(firebaseConfig);
 const auth=getAuth(app);
+const db=getFirestore(app);
 const $=id=>document.getElementById(id);
 let mode="register", currentUser=null;
 const backdrop=$("authBackdrop"), form=$("authForm");
+async function syncStudentProfile(user){
+ if(!user)return;
+ await setDoc(doc(db,"users",user.uid),{
+  uid:user.uid,
+  displayName:user.displayName||"",
+  email:user.email||"",
+  preferredLanguage:document.documentElement.lang==="en"?"en":"ps",
+  updatedAt:serverTimestamp(),
+  lastLoginAt:serverTimestamp()
+ },{merge:true});
+}
 function english(){return document.documentElement.lang==="en";}
 function labels(){
  const en=english();
@@ -315,14 +328,26 @@ form.addEventListener("submit",async e=>{
  finally{$("authSubmit").disabled=false;}
 });
 $("authLogout").addEventListener("click",async()=>{try{await signOut(auth);backdrop.classList.remove("open");}catch(error){$("authError").textContent=errorText(error);}});
-onAuthStateChanged(auth,user=>{
+onAuthStateChanged(auth,async user=>{
  currentUser=user;
  const name=user?.displayName||user?.email?.split("@")[0]||"";
  const en=english();
  const profileName=document.querySelector("header.top .profile b");
  const profileInfo=document.querySelector("header.top .profile small");
- if(user){profileName.textContent=name;profileInfo.textContent=en?"Signed-in student":"ننوتلی زده‌کوونکی";$("accountBtn").textContent=en?"My account":"زما حساب";}
- else{profileName.textContent=en?"Guest student":"مېلمه زده‌کوونکی";profileInfo.textContent=en?"Not signed in":"حساب ته نه دی ننوتلی";$("accountBtn").textContent=en?"Sign in / Register":"حساب / ننوتل";}
+ if(user){
+  profileName.textContent=name;
+  profileInfo.textContent=en?"Signed-in student":"ننوتلی زده‌کوونکی";
+  $("accountBtn").textContent=en?"My account":"زما حساب";
+  try{await syncStudentProfile(user);}
+  catch(error){
+   console.error("Fikr Firestore profile sync failed:",error);
+   $("authError").textContent=en?"Your account is signed in, but profile data could not be saved. Check Firestore rules and connection.":"حساب ته ننوتلی یې، خو د پروفایل معلومات ثبت نه شول. د Firestore امنیتي اصول او انټرنېټ وګوره.";
+  }
+ }else{
+  profileName.textContent=en?"Guest student":"مېلمه زده‌کوونکی";
+  profileInfo.textContent=en?"Not signed in":"حساب ته نه دی ننوتلی";
+  $("accountBtn").textContent=en?"Sign in / Register":"حساب / ننوتل";
+ }
  labels();
 });
 document.getElementById("lang").addEventListener("click",()=>setTimeout(labels,0));
