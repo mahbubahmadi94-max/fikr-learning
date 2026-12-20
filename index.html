@@ -43,6 +43,8 @@ body.auth-pending .auth-backdrop{background:var(--bg);z-index:100}
 button,a,[role="button"]{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 
 /* Fixed welcome banner sizing across all app screens */
+/* Keep the welcome banner at one invariant height in the mobile flex shell. */
+.shell>.welcome{flex:0 0 154px;min-height:154px;height:154px;max-height:154px;align-self:stretch;}
 .welcome{box-sizing:border-box;width:100%;min-width:0;min-height:154px;height:154px;max-height:154px;padding:20px 22px;display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:14px;overflow:hidden}
 .welcome>div:first-child{flex:1 1 auto;min-width:0;max-width:calc(100% - 70px)}
 .welcome>div:last-child{flex:0 0 52px;width:52px;height:64px;display:flex;align-items:center;justify-content:center;font-size:52px!important;line-height:1}
