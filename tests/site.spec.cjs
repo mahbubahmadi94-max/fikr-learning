@@ -286,9 +286,9 @@ test('adaptive diagnostic changes difficulty and finishes with skill estimates',
   await expect(page.locator('#placementBreakdown')).toContainText('اورېدل');
   await expect(page.locator('#placementRetry')).toBeVisible();
   await page.locator('.bottomnav [data-open-screen="lessons"]').click();
-  await expect(page.locator('#alphabetCourse')).toBeHidden();
-  await expect(page.locator('#levelCourse')).toBeVisible();
-  await expect(page.locator('#courseLessons .course-lesson')).toHaveCount(3);
+  await expect(page.locator('#lessonsStatus')).toHaveText('Pre-A1');
+  await expect(page.locator('#alphabetCourse')).toBeVisible();
+  await expect(page.locator('#levelCourse')).toBeHidden();
   await page.locator('.bottomnav [data-open-screen="placement"]').click();
   await page.locator('#placementRetry').click();
   await expect(page.locator('#placementStep')).toContainText('تطبيقي پوښتنه ۱');
