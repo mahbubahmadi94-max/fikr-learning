@@ -20,7 +20,7 @@
 <header class="top"><div class="brand"><span class="mark">ف</span><span>فکر<small>LEARN · PRACTICE · GROW</small></span></div><div class="actions"><button class="accountbtn" id="accountBtn" type="button">حساب / ننوتل</button><button class="iconbtn" aria-label="خبرتیاوې">♧</button><button class="lang" id="lang">English</button></div><div class="profile"><span class="avatar">👨🏻‍🎓</span><span><b>احمدالله</b><small>منځنۍ کچه · د نمونې حساب</small></span></div></header>
 <section class="welcome"><div><div class="date">یکشنبه · د نمونې نېټه: ۲۰ ډسمبر ۲۰۲۶</div><h1>ښه راغلې، احمدالله! 👋</h1><p>هره ورځ لږ پرمختګ، سبا لویه لاسته راوړنه ده. راځه زده‌کړه پیل کړو.</p></div><div style="font-size:52px">🎓</div></section>
 <div class="stats"><article class="stat"><span class="ico">📚</span><div><strong>۷۰٪</strong><span>د انګلیسي پرمختګ</span></div></article><article class="stat"><span class="ico">⏱️</span><div><strong>۲.۸</strong><span>د دې اوونۍ ساعتونه</span></div></article><article class="stat"><span class="ico">🔥</span><div><strong>۵ ورځې</strong><span>پرله‌پسې زده‌کړه</span></div></article><article class="stat"><span class="ico">🏅</span><div><strong>۳</strong><span>ترلاسه شوې نښانې</span></div></article></div>
-<div class="auth-backdrop" id="authBackdrop" role="dialog" aria-modal="true" aria-labelledby="authTitle"><div class="auth-card"><button class="auth-close" id="authClose" type="button" aria-label="Close">×</button><h2 id="authTitle">د زده‌کوونکي حساب</h2><p id="authIntro">خپل حساب جوړ کړه یا خپل حساب ته ننوځه.</p><form id="authForm"><div id="nameField"><label for="authName" id="nameLabel">نوم</label><input id="authName" autocomplete="name" maxlength="60"></div><label for="authEmail" id="emailLabel">برېښنالیک</label><input id="authEmail" type="email" autocomplete="email" required><label for="authPassword" id="passwordLabel">پټ نوم</label><input id="authPassword" type="password" autocomplete="current-password" minlength="6" required><p class="auth-error" id="authError" role="alert"></p><div class="auth-actions"><button class="primary" id="authSubmit" type="submit">حساب جوړ کړه</button><button class="auth-secondary" id="authMode" type="button">حساب لرم</button></div></form><button class="auth-secondary hidden" id="authLogout" type="button">له حسابه وتل</button></div></div>
+<div class="auth-backdrop" id="authBackdrop" role="dialog" aria-modal="true" aria-labelledby="authTitle"><div class="auth-card"><button class="auth-close" id="authClose" type="button" aria-label="Close">×</button><h2 id="authTitle">د زده‌کوونکي حساب</h2><p id="authIntro">خپل حساب جوړ کړه یا خپل حساب ته ننوځه.</p><form id="authForm"><div id="nameField"><label for="authName" id="nameLabel">بشپړ نوم</label><input id="authName" autocomplete="name" maxlength="80"></div><div id="studentFields"><label for="studentGrade" id="gradeLabel">ټولګی / تعلیمي درجه</label><input id="studentGrade" maxlength="40" required><label for="studentSchool" id="schoolLabel">د ښوونځي نوم</label><input id="studentSchool" maxlength="100" required><label for="studentLocation" id="locationLabel">ولایت او ښار</label><input id="studentLocation" maxlength="100" required><label for="studentLanguage" id="languageLabel">د زده‌کړې غوره ژبه</label><select id="studentLanguage" required><option value="ps">پښتو</option><option value="en">English</option><option value="fa">دري</option></select></div><label for="authEmail" id="emailLabel">برېښنالیک</label><input id="authEmail" type="email" autocomplete="email" required><label for="authPassword" id="passwordLabel">پټ نوم</label><input id="authPassword" type="password" autocomplete="current-password" minlength="6" required><p class="auth-error" id="authError" role="alert"></p><div class="auth-actions"><button class="primary" id="authSubmit" type="submit">حساب جوړ کړه</button><button class="auth-secondary" id="authMode" type="button">حساب لرم</button></div></form><button class="auth-secondary hidden" id="authLogout" type="button">له حسابه وتل</button></div></div>
 <main>
 <section class="screen active" id="home"><div class="plan-cta"><div><h2 id="planCtaTitle">زما شخصي زده‌کړیز پلان</h2><p id="planCtaText">د خپلې ازموینې د پایلو له مخې اووه ورځنی پلان جوړ کړه.</p></div><button class="primary" id="openPlan" type="button">پلان وګوره</button></div><div class="placement-cta"><div><h2 id="placementCtaTitle">د انګلیسي کچه معلومه کړه</h2><p id="placementCtaText">۱۲ پوښتنې · شاوخوا ۸ دقیقې · شخصي پایله</p></div><button class="primary" id="placementStart" data-open-screen="placement" type="button">ازموینه پیل کړه</button></div><div class="layout"><div>
 <article class="panel"><div class="panelhead"><h2>د نن ورځې درس</h2><span class="tag">انګلیسي · اتم درس</span></div><div class="lesson"><div><h3>Daily conversations</h3><p>په ورځنیو خبرو کې د پوښتنو او ځوابونو تمرین.</p></div><button class="primary" data-open-screen="lessons">درس ته دوام ورکړه ←</button></div><div class="progressline"><i></i></div><div class="progressmeta"><span>۷ له ۱۰ درسونو ښه زده شوي</span><b>۷۰٪</b></div></article>
@@ -402,7 +402,7 @@ async function syncStudentProfile(user){
   uid:user.uid,
   displayName:user.displayName||"",
   email:user.email||"",
-  preferredLanguage:document.documentElement.lang==="en"?"en":"ps",
+  lastLoginAt:serverTimestamp(),
   updatedAt:serverTimestamp(),
   lastLoginAt:serverTimestamp()
  },{merge:true});
@@ -416,7 +416,7 @@ function labels(){
  else{if(profileName)profileName.textContent=en?"Guest student":"مېلمه زده‌کوونکی";if(profileInfo)profileInfo.textContent=en?"Not signed in":"حساب ته نه دی ننوتلی";$("accountBtn").textContent=en?"Sign in / Register":"حساب / ننوتل";}
  $("authTitle").textContent=en?"Student account":"د زده‌کوونکي حساب";
  $("authIntro").textContent=currentUser?(en?"You are signed in.":"ته خپل حساب ته ننوتلی یې."):mode==="register"?(en?"Create your account to start learning.":"د زده‌کړې د پیل لپاره خپل حساب جوړ کړه."):(en?"Sign in to your account.":"خپل حساب ته ننوځه.");
- $("nameLabel").textContent=en?"Name":"نوم";
+ $("nameLabel").textContent=en?"Full name":"بشپړ نوم";
  $("emailLabel").textContent=en?"Email address":"برېښنالیک";
  $("passwordLabel").textContent=en?"Password (at least 6 characters)":"پټ نوم (لږ تر لږه ۶ توري)";
  $("authSubmit").textContent=en?(mode==="register"?"Create account":"Sign in"):(mode==="register"?"حساب جوړ کړه":"ننوتل");
@@ -424,6 +424,12 @@ function labels(){
  $("authLogout").textContent=en?"Sign out":"له حسابه وتل";
  $("authClose").setAttribute("aria-label",en?"Close":"بندول");
  $("nameField").classList.toggle("hidden",mode!=="register"||!!currentUser);
+ $("studentFields").classList.toggle("hidden",mode!=="register"||!!currentUser);
+ ["studentGrade","studentSchool","studentLocation","studentLanguage"].forEach(id=>$(id).required=mode==="register"&&!currentUser);
+ $("gradeLabel").textContent=en?"Grade / education level":"ټولګی / تعلیمي درجه";
+ $("schoolLabel").textContent=en?"School name":"د ښوونځي نوم";
+ $("locationLabel").textContent=en?"Province and city":"ولایت او ښار";
+ $("languageLabel").textContent=en?"Preferred learning language":"د زده‌کړې غوره ژبه";
  form.classList.toggle("hidden",!!currentUser);
  $("authLogout").classList.toggle("hidden",!currentUser);
 }
@@ -451,9 +457,19 @@ form.addEventListener("submit",async e=>{
  try{
   if(mode==="register"){
    const name=$("authName").value.trim();
-   if(!name)throw new Error(english()?"Please enter your name.":"مهرباني وکړه خپل نوم ولیکه.");
+   const grade=$("studentGrade").value.trim();
+   const school=$("studentSchool").value.trim();
+   const location=$("studentLocation").value.trim();
+   const preferredLanguage=$("studentLanguage").value;
+   if(!name||!grade||!school||!location||!preferredLanguage)throw new Error(english()?"Complete all student profile fields.":"د زده‌کوونکي د پروفایل ټول معلومات بشپړ کړه.");
    const result=await createUserWithEmailAndPassword(auth,email,password);
-   await updateProfile(result.user,{displayName:name}); currentUser=result.user; labels();
+   await updateProfile(result.user,{displayName:name});
+   await setDoc(doc(db,"users",result.user.uid),{
+    uid:result.user.uid,displayName:name,email:result.user.email||email,
+    grade,school,location,preferredLanguage,
+    profileCompleted:true,createdAt:serverTimestamp(),updatedAt:serverTimestamp(),lastLoginAt:serverTimestamp()
+   },{merge:true});
+   currentUser=result.user; labels();
   }else await signInWithEmailAndPassword(auth,email,password);
   $("authPassword").value="";
  }catch(error){$("authError").textContent=error.message?.startsWith("Please")||error.message?.startsWith("مهرباني")?error.message:errorText(error);}
