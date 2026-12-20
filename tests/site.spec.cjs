@@ -129,7 +129,7 @@ test('language switch translates the main interface and keeps course content usa
   await expect(page.locator('#studentOverviewTitle')).toHaveText('My student information');
   await expect(page.locator('#lessonsHeading')).toHaveText('English Course 1: Beginner 1');
   await expect(page.locator('.bottomnav button')).toHaveCount(4);
-  await page.locator('[data-open-screen="lessons"]').click();
+  await page.locator('.bottomnav [data-open-screen="lessons"]').click();
   await expect(page.locator('#courseLessonView')).toContainText('What is your name?');
   await page.locator('#lang').click();
   await expect(page.locator('html')).toHaveAttribute('lang','ps');
