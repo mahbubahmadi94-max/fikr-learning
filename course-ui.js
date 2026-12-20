@@ -4,7 +4,7 @@ let selected=0,student={},completed=[];
 const $=id=>document.getElementById(id);
 const en=()=>document.documentElement.lang==="en";
 const copy=(ps,english)=>en()?english:ps;
-const digits=value=>en()?String(value):String(value).replace(/\\d/g,d=>"۰۱۲۳۴۵۶۷۸۹"[Number(d)]);
+const digits=value=>en()?String(value):String(value).replace(/\d/g,d=>"۰۱۲۳۴۵۶۷۸۹"[Number(d)]);
 const sections=[
  ["objective","موخه","Learning goal"],["vocabulary","لغتونه او ژبه","Vocabulary"],["explanation","تشریح او بېلګې","Explanation and examples"],["dialogue","مکالمه","Dialogue"],["listening","اورېدل","Listening"],["reading","لوستل","Reading"],["speaking","خبرې کول","Speaking"],["homework","کورنۍ دنده","Homework"]
 ];
