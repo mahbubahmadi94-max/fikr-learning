@@ -84,7 +84,9 @@ test('personal learning plan CTA is translated into English', async ({ page }) =
   await expect(page.locator('#planCtaText')).toContainText('seven-day plan');
   await expect(page.locator('#openPlan')).toHaveText('View my plan');
   await page.locator('#openPlan').click();
-  await expect(page.locator('#planHeading')).toHaveText('My personalised learning plan');
+  await expect(page.locator('#planHeading')).toHaveText('My personal learning plan');
+  await expect(page.locator('#planIntro')).toContainText('placement level');
+  await expect(page.locator('#generatePlan')).toHaveText('Generate my seven-day plan');
   await page.locator('#lang').click();
   await expect(page.locator('#planCtaTitle')).toHaveText('زما شخصي زده‌کړیز پلان');
   await expect(page.locator('#openPlan')).toHaveText('پلان وګوره');
