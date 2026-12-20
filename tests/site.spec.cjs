@@ -84,7 +84,7 @@ test('signed-in student profile fields load from Firestore and render on dashboa
   await expect(page.locator('#dashboardSchool')).toHaveText('Kandahar Model School');
   await expect(page.locator('#dashboardLocation')).toHaveText('Kandahar, Kandahar');
   await expect(page.locator('#dashboardLanguage')).toHaveText('English');
-  await expect(page.locator('#studentOverviewStatus')).toHaveText('Account active');
+  await expect(page.locator('#studentOverviewStatus')).toHaveText('حساب فعال دی');
   await expect(page.locator('#progressAssessmentText')).toContainText('B1');
   expect(pageErrors).toEqual([]);
 });
