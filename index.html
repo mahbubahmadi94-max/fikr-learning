@@ -81,5 +81,108 @@ function nextQuestion(){if(!questionAnswered||quizFinished||questionIndex>=quizQ
 function resetQuiz(){if(!quizFinished)return;quizFinished=false;questionIndex=0;quizScore=0;renderQuestion();}
 document.getElementById("again").addEventListener("click",resetQuiz);
 renderQuestion();
-document.getElementById('lang').onclick=()=>alert('د انګلیسي بشپړ ژباړل شوی انټرفېس به په راتلونکي پړاو کې ورزیات کړو.');
+
+const fikrTranslations={
+ ps:{
+  '.demo':['د نمونې معلومات · دا شمېرې د ازموینې او ډیزاین لپاره دي، د واقعي زده‌کوونکي پایلې نه دي.'],
+  '.brand':['<span class="mark">ف</span><span>فکر<small>LEARN · PRACTICE · GROW</small></span>'],
+  '.profile b':['احمدالله'],'.profile small':['منځنۍ کچه · د نمونې حساب'],
+  '.date':['یکشنبه · د نمونې نېټه: ۲۰ ډسمبر ۲۰۲۶'],
+  '.welcome h1':['ښه راغلې، احمدالله! 👋'],
+  '.welcome p':['هره ورځ لږ پرمختګ، سبا لویه لاسته راوړنه ده. راځه زده‌کړه پیل کړو.'],
+  '.stat span:not(.ico)':['د انګلیسي پرمختګ','د دې اوونۍ ساعتونه','پرله‌پسې زده‌کړه','ترلاسه شوې نښانې','د انګلیسي پرمختګ','ښه زده شوي درسونه'],
+  '#home .panel h2':['د نن ورځې درس','د زده‌کړې وخت','وروستۍ ازموینې','زما مضمونونه','هغه برخې چې تمرین غواړي','د نن ورځې موخه'],
+  '#home .panel .tag':['انګلیسي · اتم درس','انګلیسي · اتم درس','۵۰٪'],
+  '.lesson h3':['Daily conversations'],'.lesson p':['په ورځنیو خبرو کې د پوښتنو او ځوابونو تمرین.'],
+  '.lesson .primary':['درس ته دوام ورکړه ←'],
+  '#home .progressmeta span':['۷ له ۱۰ درسونو ښه زده شوي'],
+  '#home .panel .sub':['د نمونې نېټې · ۱۴–۲۰ ډسمبر','د پیل پړاو','د نمونې راپور','۱۵ دقیقې له ۳۰ دقیقو څخه بشپړې شوې.'],
+  '#home .chart .barwrap small':['دوشنبه','سه‌شنبه','چهارشنبه','پنجشنبه','جمعه','شنبه','یکشنبه'],
+  '#home .subject b':['د ګرامر ازموینه','د لغتونو ازموینه','انګلیسي','ریاضي','پښتو','Prepositions','Past tense','Vocabulary','Reading'],
+  '#home .subject small':['۱۹ ډسمبر · ۱۰ پوښتنې','۱۸ ډسمبر · ۱۰ پوښتنې','اصلي مضمون · فعاله زده‌کړه','راتلونکی مضمون · لا نه دی فعال','راتلونکی مضمون · لا نه دی فعال'],
+  '#home .panelhead .primary':['ټولې ازموینې'],
+  '#home .topic span:last-child':['۵۵٪','۶۵٪','۹۰٪','۸۵٪'],
+  '#home aside .panel:last-child p.sub':['۱۵ دقیقې له ۳۰ دقیقو څخه بشپړې شوې.','یوازې ۱۵ دقیقې نورې زده‌کړې ته اړتیا ده.'],
+  '#lessons h2':['زما درسونه'], '#lessons .tag':['انګلیسي · د نمونې لړۍ'],
+  '#lessons .subject b':['۱. سلام او پېژندنه','۲. د کورنۍ پېژندنه','۸. ورځنۍ خبرې'],
+  '#lessons .subject small':['بشپړ شوی · د نمونې درس','بشپړ شوی · د نمونې درس','اوسنی درس · د نمونې منځپانګه'],
+  '#lessons .subject .primary':['پرانیستل'],
+  '#lessons .notice':['دا د درسونو د جوړښت نمونه ده؛ لا تر اوسه اصلي درسي مواد نه دي نښلول شوي.'],
+  '#exams h2':['د ازموینو برخه'], '#exams .tag':['درې پوښتنې · تمریني نمونه'],
+  '#exams > .panel > .sub':['دا لنډه تمریني ازموینه ده؛ د زده‌کوونکي رسمي کچه نه ټاکي.'],
+  '#next':['بله پوښتنه'],'#again':['بیا پیل کړه'],
+  '#progress h2':['زما پرمختګ'],'#progress .sub':['ټولې شمېرې د نمونې معلومات دي.'],
+  '#progress .stat span':['د انګلیسي پرمختګ','ښه زده شوي درسونه'],
+  '#progress h3':['د تمرین سپارښتنې'],
+  '#progress p:last-child':['د نمونې راپور له مخې د Prepositions او Past tense تمرین ته لومړیتوب ورکړه.'],
+  '#more h2':['نورې برخې'],
+  '#more .subject b':['شخصي پروفایل','خبرتیاوې','ژبه'],
+  '#more .subject small':['د نمونې حساب · لا فعال نه دی','د خبرتیاوو اصلي سیستم به وروسته جوړ شي','پښتو · د ژبې بدلول په راتلونکي پړاو کې'],
+  '.bottomnav button':['<span>⌂</span>کور','<span>▤</span>زما درسونه','<span>☑</span>ازموینې','<span>↗</span>پرمختګ','<span>•••</span>نور'],
+  '.shell > .notice':['فکر · له پوهې تر عمله · د زده‌کوونکي ډشبورډ د نمونې نسخه']
+ },
+ en:{
+  '.demo':['Sample data · These figures are for demonstration and are not real student results.'],
+  '.brand':['<span class="mark">F</span><span>Fikr<small>LEARN · PRACTICE · GROW</small></span>'],
+  '.profile b':['Ahmadullah'],'.profile small':['Intermediate · Demo account'],
+  '.date':['Sunday · Sample date: 20 December 2026'],
+  '.welcome h1':['Welcome, Ahmadullah! 👋'],
+  '.welcome p':['Small progress every day leads to big achievements. Let’s start learning.'],
+  '.stat span:not(.ico)':['English progress','Hours this week','Learning streak','Badges earned','English progress','Lessons mastered'],
+  '#home .panel h2':['Today’s lesson','Study time','Recent tests','My subjects','Topics to practise','Daily goal'],
+  '#home .panel .tag':['English · Lesson 8','English · Lesson 8','50%'],
+  '.lesson h3':['Daily conversations'],'.lesson p':['Practise asking and answering questions in everyday conversations.'],
+  '.lesson .primary':['Continue lesson →'],
+  '#home .progressmeta span':['7 of 10 lessons mastered'],
+  '#home .panel .sub':['Sample dates · 14–20 December','Getting started','Sample report','15 of 30 minutes completed.'],
+  '#home .chart .barwrap small':['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],
+  '#home .subject b':['Grammar test','Vocabulary test','English','Math','Pashto','Prepositions','Past tense','Vocabulary','Reading'],
+  '#home .subject small':['19 Dec · 10 questions','18 Dec · 10 questions','Main subject · Active','Upcoming subject · Not active yet','Upcoming subject · Not active yet'],
+  '#home .panelhead .primary':['All tests'],
+  '#home .topic span:last-child':['55%','65%','90%','85%'],
+  '#home aside .panel:last-child p.sub':['15 of 30 minutes completed.','Only 15 more minutes of learning to go.'],
+  '#lessons h2':['My lessons'], '#lessons .tag':['English · Sample course'],
+  '#lessons .subject b':['1. Greetings and introductions','2. Introducing your family','8. Daily conversations'],
+  '#lessons .subject small':['Completed · Sample lesson','Completed · Sample lesson','Current lesson · Sample content'],
+  '#lessons .subject .primary':['Open lesson'],
+  '#lessons .notice':['This is a sample lesson layout; real lesson content has not been connected yet.'],
+  '#exams h2':['Exams'], '#exams .tag':['3 questions · Practice sample'],
+  '#exams > .panel > .sub':['This short practice quiz does not determine a student’s official level.'],
+  '#next':['Next question'],'#again':['Try again'],
+  '#progress h2':['My progress'],'#progress .sub':['All figures are sample data.'],
+  '#progress .stat span':['English progress','Lessons mastered'],
+  '#progress h3':['Practice recommendations'],
+  '#progress p:last-child':['According to this sample report, prioritise Prepositions and Past tense practice.'],
+  '#more h2':['More'],
+  '#more .subject b':['Profile','Notifications','Language'],
+  '#more .subject small':['Demo account · Not active yet','The notification system will be built later','Pashto · Language switching is available'],
+  '.bottomnav button':['<span>⌂</span>Home','<span>▤</span>My lessons','<span>☑</span>Exams','<span>↗</span>Progress','<span>•••</span>More'],
+  '.shell > .notice':['Fikr · From knowledge to action · Student dashboard demo']
+ }
+};
+
+function applyFikrLanguage(language){
+ const dictionary=fikrTranslations[language];
+ Object.entries(dictionary).forEach(([selector,values])=>{
+  const elements=document.querySelectorAll(selector);
+  elements.forEach((element,index)=>{if(values[index]!==undefined)element.innerHTML=values[index];});
+ });
+ document.documentElement.lang=language;
+ document.documentElement.dir=language==='ps'?'rtl':'ltr';
+ document.body.style.fontFamily=language==='ps'?'"Noto Sans Arabic",Tahoma,sans-serif:'"Noto Sans",Arial,sans-serif';
+ document.querySelectorAll('.question').forEach(button=>{button.style.textAlign=language==='ps'?'right':'left';});
+ const langButton=document.getElementById('lang');
+ langButton.textContent=language==='ps'?'English':'پښتو';
+ langButton.setAttribute('aria-label',language==='ps'?'Switch interface to English':'ژبه پښتو ته واړوئ');
+ if(document.getElementById('q'))renderQuestion();
+ try{localStorage.setItem('fikr-language',language);}catch(error){}
+}
+
+let fikrLanguage='ps';
+try{const savedLanguage=localStorage.getItem('fikr-language');if(savedLanguage==='ps'||savedLanguage==='en')fikrLanguage=savedLanguage;}catch(error){}
+applyFikrLanguage(fikrLanguage);
+document.getElementById('lang').addEventListener('click',()=>{
+ fikrLanguage=fikrLanguage==='ps'?'en':'ps';
+ applyFikrLanguage(fikrLanguage);
+});
 </script></body></html>
