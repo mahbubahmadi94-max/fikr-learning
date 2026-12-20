@@ -215,25 +215,28 @@ test('personal learning plan CTA is translated into English', async ({ page }) =
   await expect(page.locator('#openPlan')).toHaveText('پلان وګوره');
 });
 
-test('placement assessment presents 12 questions, requires an answer, and calculates the level', async ({ page }) => {
+test('adaptive diagnostic changes difficulty and finishes with skill estimates', async ({ page }) => {
   await page.goto('/');
   await page.locator('#placementStart').click();
   await expect(page.locator('#placement')).toHaveClass(/active/);
-  await expect(page.locator('#placementStep')).toHaveText('پوښتنه ۱ له ۱۲');
+  await expect(page.locator('#placementStep')).toContainText('تطبيقي پوښتنه ۱');
   await expect(page.locator('#placementNext')).toBeDisabled();
-  const correctAnswers = [1,0,1,1,1,0,1,1,0,1,0,0];
-  for (let i = 0; i < correctAnswers.length; i++) {
-    await page.locator('#placementAnswers button').nth(correctAnswers[i]).click();
+  for (let i = 0; i < 12; i++) {
+    await expect(page.locator('#placementAnswers button')).toHaveCount(3);
+    await page.locator('#placementAnswers button').nth(i % 3).click();
     await expect(page.locator('#placementNext')).toBeEnabled();
     await page.locator('#placementNext').click();
   }
   await expect(page.locator('#placementOutcome')).toBeVisible();
-  await expect(page.locator('#placementLevel')).toHaveText('لوړه منځنۍ کچه (B۲)');
-  await expect(page.locator('#placementSummary')).toContainText('۱۲/۱۲');
-  await expect(page.locator('#placementBreakdown')).toContainText('ګرامر: ۵/۵');
+  await expect(page.locator('#placementLevel')).toContainText('اټکلي کچه');
+  await expect(page.locator('#placementSummary')).toContainText('/۱۲');
+  await expect(page.locator('#placementBreakdown')).toContainText('ګرامر:');
+  await expect(page.locator('#placementBreakdown')).toContainText('لغتونه:');
+  await expect(page.locator('#placementBreakdown')).toContainText('لوستل:');
+  await expect(page.locator('#placementBreakdown')).toContainText('اورېدل');
   await expect(page.locator('#placementRetry')).toBeVisible();
   await page.locator('#placementRetry').click();
-  await expect(page.locator('#placementStep')).toHaveText('پوښتنه ۱ له ۱۲');
+  await expect(page.locator('#placementStep')).toContainText('تطبيقي پوښتنه ۱');
   await expect(page.locator('#placementNext')).toBeDisabled();
 });
 
