@@ -122,3 +122,13 @@ test('placement assessment interface switches to English and back', async ({ pag
   await expect(page.locator('#placementStep')).toHaveText('پوښتنه ۱ له ۱۲');
   await expect(page.locator('#placementQuestion')).toHaveText('سمه جمله وټاکه.');
 });
+
+
+test('personalized learning plan is available and requires a signed-in saved assessment', async ({ page }) => {
+  await page.goto('/');
+  await page.locator('#openPlan').click();
+  await expect(page.locator('#learningPlan')).toHaveClass(/active/);
+  await expect(page.locator('#generatePlan')).toBeVisible();
+  await page.locator('#generatePlan').click();
+  await expect(page.locator('#planStatus')).toContainText('خپل حساب ته ننوځه');
+});
