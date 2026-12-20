@@ -104,7 +104,7 @@ function renderPlacementQuestion(){
  if(!item)return;
  document.getElementById('placementQuestion').textContent=en?item.q.q:item.q.ps;
  const n=diagnosticSession.answers.length+1;
- document.getElementById('placementStep').textContent=en?'Question '+n+' of 12':'پوښتنه '+n+' له ۱۲';
+ document.getElementById('placementStep').textContent=en?'Question '+n+' of 12':'تطبيقي پوښتنه '+n+' · تر ۱۲ پورې';
  document.getElementById('placementScore').textContent=en?'Answered: '+diagnosticSession.answers.length:'ځوابونه: '+diagnosticSession.answers.length;
  document.getElementById('placementProgress').style.width=(diagnosticSession.answers.length/12*100)+'%';
  const wrap=document.getElementById('placementAnswers');wrap.innerHTML='';
