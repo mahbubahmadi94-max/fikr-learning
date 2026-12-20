@@ -150,8 +150,9 @@ test('signed-in student profile fields load from Firestore and render on dashboa
   await expect(page.locator('#progressAssessmentText')).toContainText('B1');
   await page.locator('.bottomnav [data-open-screen="lessons"]').click();
   await expect(page.locator('#alphabetCourse')).toBeHidden();
-  await expect(page.locator('#courseGate')).toBeVisible();
-  await expect(page.locator('#courseGate')).toContainText('B1');
+  await expect(page.locator('#levelCourse')).toBeVisible();
+  await expect(page.locator('#lessonsStatus')).toHaveText('B1');
+  await expect(page.locator('#courseLessons .course-lesson')).toHaveCount(3);
   expect(pageErrors).toEqual([]);
 });
 
@@ -178,6 +179,7 @@ test('B1 learner receives level-specific lessons and unlocks them by passing che
     body:"const profile={uid:'test-student-uid',displayName:'Test Student',email:'student@example.com',preferredLanguage:'en',placementAssessment:{level:'B1',score:8,total:12,skills:{grammar:{correct:3,total:4},vocabulary:{correct:3,total:4},reading:{correct:2,total:4}}},courseProgress:{}};export function getFirestore(){return {};}export function doc(db,...parts){return {path:parts.join('/')}}export async function getDoc(){return {exists:()=>true,data:()=>profile}}export async function setDoc(){}export function serverTimestamp(){return null;}"
   }));
   await page.goto('/');
+  await page.locator('#lang').click();
   await page.locator('.bottomnav [data-open-screen="lessons"]').click();
   await expect(page.locator('#alphabetCourse')).toBeHidden();
   await expect(page.locator('#levelCourse')).toBeVisible();
