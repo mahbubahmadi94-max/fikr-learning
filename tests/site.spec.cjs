@@ -1,31 +1,5 @@
 
-test('unauthenticated visitors can see only the account registration and sign-in screen', async ({ page }) => {
-  await page.route('https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js', async route => {
-    const body = `
-      export function getAuth(){return {currentUser:null};}
-      export function onAuthStateChanged(auth,callback){Promise.resolve().then(()=>callback(null));return ()=>{};}
-      export function createUserWithEmailAndPassword(){return Promise.resolve({user:{uid:'new-user',displayName:'New Student',email:'new@example.com'}});}
-      export function signInWithEmailAndPassword(){return Promise.resolve({user:{uid:'new-user',displayName:'New Student',email:'new@example.com'}});}
-      export function updateProfile(){return Promise.resolve();}
-      export function signOut(){return Promise.resolve();}
-    `;
-    await route.fulfill({status:200,contentType:'application/javascript',body});
-  });
-  await page.goto('/');
-  await expect(page.locator('body')).toHaveClass(/auth-required/);
-  await expect(page.locator('#authBackdrop')).toBeVisible();
-  await expect(page.locator('#authForm')).toBeVisible();
-  await expect(page.locator('main')).toBeHidden();
-  await expect(page.locator('header.top')).toBeHidden();
-  await expect(page.locator('.bottomnav')).toBeHidden();
-  await expect(page.locator('#authClose')).toBeHidden();
-  await expect(page.locator('#authLang')).toBeVisible();
-  await page.locator('#authLang').click();
-  await expect(page.locator('#authTitle')).toHaveText('Student account');
-  await page.locator('#authMode').click();
-  await expect(page.locator('#authSubmit')).toHaveText('Sign in');
-  await expect(page.locator('#authBackdrop')).toBeVisible();
-});
+
 
 const { test, expect } = require('@playwright/test');
 
@@ -57,6 +31,34 @@ test.beforeEach(async ({ page }) => {
     } else return route.continue();
     await route.fulfill({status:200,contentType:'application/javascript',body});
   });
+});
+
+test('unauthenticated visitors can see only the account registration and sign-in screen', async ({ page }) => {
+  await page.route('https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js', async route => {
+    const body = `
+      export function getAuth(){return {currentUser:null};}
+      export function onAuthStateChanged(auth,callback){Promise.resolve().then(()=>callback(null));return ()=>{};}
+      export function createUserWithEmailAndPassword(){return Promise.resolve({user:{uid:'new-user',displayName:'New Student',email:'new@example.com'}});}
+      export function signInWithEmailAndPassword(){return Promise.resolve({user:{uid:'new-user',displayName:'New Student',email:'new@example.com'}});}
+      export function updateProfile(){return Promise.resolve();}
+      export function signOut(){return Promise.resolve();}
+    `;
+    await route.fulfill({status:200,contentType:'application/javascript',body});
+  });
+  await page.goto('/');
+  await expect(page.locator('body')).toHaveClass(/auth-required/);
+  await expect(page.locator('#authBackdrop')).toBeVisible();
+  await expect(page.locator('#authForm')).toBeVisible();
+  await expect(page.locator('main')).toBeHidden();
+  await expect(page.locator('header.top')).toBeHidden();
+  await expect(page.locator('.bottomnav')).toBeHidden();
+  await expect(page.locator('#authClose')).toBeHidden();
+  await expect(page.locator('#authLang')).toBeVisible();
+  await page.locator('#authLang').click();
+  await expect(page.locator('#authTitle')).toHaveText('Student account');
+  await page.locator('#authMode').click();
+  await expect(page.locator('#authSubmit')).toHaveText('Sign in');
+  await expect(page.locator('#authBackdrop')).toBeVisible();
 });
 
 test('navigation buttons switch all five screens', async ({ page }) => {
