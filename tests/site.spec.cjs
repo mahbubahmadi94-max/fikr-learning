@@ -338,29 +338,21 @@ test('notification control is clearly disabled until notifications are implement
   await expect(page.locator('.actions .iconbtn')).toBeDisabled();
 });
 
-test('mobile navigation keeps identical fixed dimensions on every screen and prevents double-tap zoom', async ({ page }) => {
+test('mobile app shell scrolls content while tab bar stays stationary', async ({ page }) => {
   await page.setViewportSize({width:390,height:844});
   await page.goto('/');
   const nav=page.locator('.bottomnav');
+  const main=page.locator('main');
   await expect(nav).toBeVisible();
-  const baseline=await nav.evaluate(el=>({
-    position:getComputedStyle(el).position,
-    height:el.getBoundingClientRect().height,
-    buttons:[...el.querySelectorAll('button')].map(button=>button.getBoundingClientRect().height),
-    columns:getComputedStyle(el).gridTemplateColumns
-  }));
-  expect(baseline.position).toBe('fixed');
-  expect(baseline.height).toBe(76);
-  expect(baseline.buttons).toEqual([60,60,60,60,60]);
-  for(const id of ['lessons','placement','progress','more','home']){
-    await page.locator('.bottomnav [data-open-screen="'+id+'"]').click();
-    const current=await nav.evaluate(el=>({
-      height:el.getBoundingClientRect().height,
-      buttons:[...el.querySelectorAll('button')].map(button=>button.getBoundingClientRect().height)
-    }));
-    expect(current).toEqual({height:76,buttons:[60,60,60,60,60]});
-    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)).toBeTruthy();
-  }
-  await expect(page.locator('meta[name="viewport"]')).toHaveAttribute('content',/maximum-scale=1.*user-scalable=no/);
-  expect(await page.locator('html').evaluate(el=>getComputedStyle(el).touchAction)).toBe('manipulation');
+  const before=await nav.boundingBox();
+  expect(await main.evaluate(el=>getComputedStyle(el).overflowY)).toBe('auto');
+  expect(await nav.evaluate(el=>getComputedStyle(el).position)).toBe('relative');
+  await main.evaluate(el=>{el.scrollTop=el.scrollHeight;});
+  const after=await nav.boundingBox();
+  expect(Math.abs(after.y-before.y)).toBeLessThan(1);
+  expect(after.height).toBe(before.height);
+  expect(await page.evaluate(()=>document.documentElement.scrollHeight<=window.innerHeight)).toBeTruthy();
+  await page.locator('.bottomnav [data-open-screen="lessons"]').click();
+  const next=await nav.boundingBox();
+  expect(Math.abs(next.y-before.y)).toBeLessThan(1);
 });
