@@ -56,7 +56,7 @@ test('navigation contains only home, lessons, progress and more',async({page})=>
   await page.goto('/');
   await expect(page.locator('.bottomnav button')).toHaveCount(4);
   for(const id of ['lessons','progress','more','home']){
-    await page.locator('[data-open-screen="'+id+'"]').click();
+    await page.locator('.bottomnav [data-open-screen="'+id+'"]').click();
     await expect(page.locator('#'+id)).toHaveClass(/active/);
     await expect(page.locator('.bottomnav [data-screen="'+id+'"]')).toHaveClass(/active/);
   }
@@ -93,7 +93,7 @@ test('the curriculum contains 48 complete lessons in a 12-week course',async({pa
 
 test('student sees the actual lesson material and teacher key is collapsed',async({page})=>{
   await page.goto('/');
-  await page.locator('[data-open-screen="lessons"]').click();
+  await page.locator('.bottomnav [data-open-screen="lessons"]').click();
   await expect(page.locator('#courseLessonView h3')).toContainText('الفبا او لیکدود');
   await expect(page.locator('#courseLessonView')).toContainText('۲۶ غټ او کوچني توري');
   await expect(page.locator('#courseLessonView')).toContainText('What is your name?');
@@ -118,7 +118,7 @@ test('lessons unlock sequentially after the learner marks the previous lesson co
 
 test('saved Beginner 1 progress is shown and old level progress is not counted',async({page})=>{
   await page.goto('/');
-  await expect(page.locator('#progressCourseText')).toContainText('۰ له ۴۸');
+  await expect(page.locator('#progressCourseText')).toContainText('له ۴۸ څخه ۰');
   await expect(page.locator('#progressCourseBar')).toHaveAttribute('style',/width: 0%/);
 });
 
@@ -138,6 +138,7 @@ test('language switch translates the main interface and keeps course content usa
 test('no uncaught JavaScript errors and no obsolete assessment scripts',async({page})=>{
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.goto('/');
+  await page.locator('.bottomnav [data-open-screen="lessons"]').click();
   await expect(page.locator('#lessons')).toBeVisible();
   expect(errors).toEqual([]);
   const legacy=await page.evaluate(()=>({diagnostic:typeof window.FikrDiagnostic,course:typeof window.FikrCourseUI,curriculum:window.FikrCurriculum.lessons.length}));
