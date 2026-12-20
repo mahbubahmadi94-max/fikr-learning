@@ -81,14 +81,15 @@ test('the curriculum contains 48 complete lessons in a 12-week course',async({pa
   await page.goto('/');
   const audit=await page.evaluate(()=>{
     const c=window.FikrCurriculum;
-    const required=['objective','vocabulary','explanation','dialogue','listening','reading','speaking','assessment','homework'];
-    return {weeks:c.durationWeeks,sessions:c.sessions,count:c.lessons.length,ids:c.lessons.map(x=>x.id),complete:c.lessons.every(x=>required.every(k=>typeof x[k]==='string'&&x[k].trim().length>0))};
+    const required=['objective','vocabulary','explanation','dialogue','listening','reading','speaking','homework'];
+    return {weeks:c.durationWeeks,sessions:c.sessions,count:c.lessons.length,ids:c.lessons.map(x=>x.id),complete:c.lessons.every(x=>required.every(k=>typeof x[k]==='string'&&x[k].trim().length>0)),answerKeysExcluded:c.lessons.every(x=>!('assessment' in x)&&!('teacherNotes' in x))};
   });
   expect(audit.weeks).toBe(12);
   expect(audit.sessions).toBe(48);
   expect(audit.count).toBe(48);
   expect(audit.ids).toEqual(Array.from({length:48},(_,i)=>i+1));
   expect(audit.complete).toBeTruthy();
+  expect(audit.answerKeysExcluded).toBeTruthy();
 });
 
 test('student sees lesson material without exposed teacher answer keys',async({page})=>{
