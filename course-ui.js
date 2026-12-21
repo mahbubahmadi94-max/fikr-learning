@@ -59,22 +59,22 @@ function showLesson(){
  question.setAttribute("aria-label",copy("له AI ښوونکي پوښتنه","Ask the AI teacher"));
  chat.appendChild(question);
  const send=node("button","primary course-ai-send",copy("ښوونکي ته واستوه","Send to teacher"));send.type="button";
- const status=node("p","course-feedback course-ai-status","");status.setAttribute("role","status");
+ const aiStatus=node("p","course-feedback course-ai-status","");aiStatus.setAttribute("role","status");
  send.addEventListener("click",async()=>{
   const message=question.value.trim();if(!message)return;
-  if(!window.fikrAskAI){status.textContent=copy("AI ښوونکی لا نه دی نښلول شوی.","The AI teacher is not connected yet.");return;}
-  send.disabled=true;question.disabled=true;status.textContent=copy("ښوونکی ځواب چمتو کوي...","The teacher is preparing an answer...");
+  if(!window.fikrAskAI){aiStatus.textContent=copy("AI ښوونکی لا نه دی نښلول شوی.","The AI teacher is not connected yet.");return;}
+  send.disabled=true;question.disabled=true;aiStatus.textContent=copy("ښوونکی ځواب چمتو کوي...","The teacher is preparing an answer...");
   const conversation=aiHistory.get(lesson.id)||[];
   conversation.push({role:"user",text:message});aiHistory.set(lesson.id,conversation);
   const userLine=node("p","course-ai-user",message);transcript.appendChild(userLine);question.value="";
   try{
    const answer=await window.fikrAskAI({message,history:conversation.slice(-10),lesson:{title:lesson.title,objective:lesson.objective,vocabulary:lesson.vocabulary,explanation:lesson.explanation,dialogue:lesson.dialogue,reading:lesson.reading,speaking:lesson.speaking}});
    conversation.push({role:"assistant",text:answer});aiHistory.set(lesson.id,conversation.slice(-10));
-   transcript.appendChild(node("p","course-ai-answer",answer));status.textContent=copy("ځواب ترلاسه شو. که لا هم پوښتنه لرې، دوام ورکړه.","Answer received. Ask another question whenever you need.");
-  }catch(error){conversation.pop();aiHistory.set(lesson.id,conversation);status.textContent=error.message||copy("اړیکه ناکامه شوه؛ بیا هڅه وکړه.","Connection failed. Please try again.");}
+   transcript.appendChild(node("p","course-ai-answer",answer));aiStatus.textContent=copy("ځواب ترلاسه شو. که لا هم پوښتنه لرې، دوام ورکړه.","Answer received. Ask another question whenever you need.");
+  }catch(error){conversation.pop();aiHistory.set(lesson.id,conversation);aiStatus.textContent=error.message||copy("اړیکه ناکامه شوه؛ بیا هڅه وکړه.","Connection failed. Please try again.");}
   finally{send.disabled=false;question.disabled=false;}
  });
- chat.appendChild(send);chat.appendChild(status);view.appendChild(chat);
+ chat.appendChild(send);chat.appendChild(aiStatus);view.appendChild(chat);
  const done=completed.includes(lesson.id);
  const action=node("button","primary course-done",done?copy("دا درس بشپړ شوی","Lesson completed"):copy("درس بشپړ کړه او بل درس خلاص کړه","Complete lesson and unlock next"));
  action.type="button";action.disabled=done;
