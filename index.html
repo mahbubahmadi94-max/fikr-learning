@@ -182,12 +182,20 @@ const db=getFirestore(app);
 const FIKR_AI_WORKER="https://shiny-frost-e77e.khaliqinajibullah26.workers.dev";
 window.fikrAskAI=async({message,lesson,history=[]})=>{
  if(!auth.currentUser)throw new Error("لومړی خپل حساب ته ننوځه.");
- const token=await auth.currentUser.getIdToken();
- const response=await fetch(FIKR_AI_WORKER,{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+token},body:JSON.stringify({message,lesson,history})});
- let data={};try{data=await response.json();}catch(error){}
- if(!response.ok)throw new Error(data.error||data.message||("AI ښوونکي ته اړیکه ناکامه شوه ("+response.status+")"));
- if(typeof data.answer!=="string"||!data.answer.trim())throw new Error("AI ښوونکي تش ځواب راولېږه؛ بیا هڅه وکړه.");
- return data.answer.trim();
+ const controller=new AbortController();
+ const timeout=setTimeout(()=>controller.abort(),45000);
+ try{
+  const token=await auth.currentUser.getIdToken();
+  const response=await fetch(FIKR_AI_WORKER,{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+token},body:JSON.stringify({message,lesson,history:history.slice(-8)}),signal:controller.signal});
+  let data={};try{data=await response.json();}catch(error){}
+  if(!response.ok)throw new Error(data.error||data.message||("AI ښوونکي ته اړیکه ناکامه شوه ("+response.status+")"));
+  if(typeof data.answer!=="string"||!data.answer.trim())throw new Error("AI ښوونکي تش ځواب راولېږه؛ بیا هڅه وکړه.");
+  return data.answer.trim();
+ }catch(error){
+  if(error.name==="AbortError")throw new Error("AI ښوونکي په ۴۵ ثانیو کې ځواب رانه کړ. د Worker او Gemini اړیکه باید وکتل شي؛ بیا هڅه وکړه.");
+  if(error instanceof TypeError)throw new Error("له AI سرور سره اړیکه ناکامه شوه. انټرنېټ او د Cloudflare Worker حالت وګوره.");
+  throw error;
+ }finally{clearTimeout(timeout);}
 };
 window.fikrSaveCourseProgress=async(level,completed)=>{if(!auth.currentUser)throw new Error("Sign-in required");await setDoc(doc(db,"users",auth.currentUser.uid),{courseProgress:{[level]:{completed,updatedAt:serverTimestamp()}},updatedAt:serverTimestamp()},{merge:true});};
 const $=id=>document.getElementById(id);
